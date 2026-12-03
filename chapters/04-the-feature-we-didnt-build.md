@@ -150,4 +150,4 @@ You may still end up writing the new mechanism. At least you'll know why it belo
 
 [Previous chapter](03-who-checks-the-checker.md) · [Learning path](../learning-path.md) · [Home](../README.md)
 
-Next: Chapter 5, *Why deleting code can be progress* (planned).
+Next: [Chapter 5 — Why deleting code can be progress](05-why-deleting-code-can-be-progress.md).
