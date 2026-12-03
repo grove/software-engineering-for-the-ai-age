@@ -16,7 +16,7 @@ Maya closed the list of pull requests. It was an answer to a different question.
 
 Several changes were waiting for the shop's part-time analyst to review how their effects would be measured. She was also helping finance with its monthly report.
 
-Maya looked at a few recent tickets with the analyst. They found changes with no agreed measure of success, changes whose measurement events needed checking, and changes waiting for an experiment result before a decision could be made. Some had been waiting longer than they'd taken to implement.
+Maya asked the agent to trace a few recent tickets from the initial request to the product decision. She and the analyst checked the links. They found changes with no agreed measure of success, changes whose measurement events needed checking, and changes waiting for a result. Some had been waiting longer than they'd taken to implement.
 
 Here's a small model of one part of that situation. Suppose the shop used to produce two comparable requests for measurement review per week. Its analyst could complete two. Now agents help the engineers produce five requests per week, but review capacity remains the same.
 
@@ -39,19 +39,17 @@ Real reviews differ in difficulty, and spare capacity and withdrawn requests cha
 
 ## What are we trying to find out?
 
-Maya brought the pickup proposals to a conversation with product, support and analytics. The product manager wanted to test the earlier reminder first. Eligible orders would have enough time remaining for either policy when assigned. The collection deadline itself would stay unchanged by the trial.
+Maya brought the pickup proposals to a conversation with product, support and analytics. The product manager wanted to test the earlier reminder first. Priya was less convinced. Some customers had plenty of notice but couldn't find the collection counter. They agreed to investigate the instructions as well, without starting two overlapping trials.
 
 The question was whether more eligible orders would be collected by their deadline, without increasing unwanted messages or making the reminder service less reliable.
 
-The analyst proposed randomly assigning customers to the 48-hour or 24-hour policy before either reminder could be sent. Each customer's assignment would stay stable. The analysis would include eligible assigned orders even if sending failed and account for repeat orders by the same customer. Before starting, they agreed how to handle deadline changes and cancellations, how long to observe, and what evidence would justify a decision.
+The analyst proposed randomly assigning customers to the 48-hour or 24-hour policy, with enough time for either reminder before the deadline. Each customer's assignment would stay stable. They would count eligible assigned orders even if sending failed, account for repeat orders by the same customer, and agree on how to handle changes, cancellations, timing and the decision rule before starting. The trial wouldn't change collection deadlines.
 
 The existing notification logs could tell whether the worker handed a message to the delivery system, but not always which reminder policy a customer had been assigned. The collection records were elsewhere. Counting the orders collected after receiving an email would miss customers who never received one.
 
 Maya and the analyst agreed on the assignment and collection events to record, using existing access and retention rules without collecting unnecessary customer details.
 
-Maya asked her agent to update the proposal with the revised measurement requirements. She and her colleagues used independent examples to check that the assigned policy, current collection deadline and recorded events were correct, including cases where sending failed. The operations team checked monitoring and the ability to stop the trial. Sending the wrong deadline to a customer remained unacceptable, however promising the trial looked.
-
-The team could check whether the result would be measurable before exposing customers to the new behavior.
+The agent helped connect the assignment and collection records and prepare synthetic trial data. Before exposure, Maya and the analyst checked whether a small set of known outcomes would be counted correctly, including failed sends. The operations team checked monitoring and the ability to stop the trial. Sending the wrong deadline remained unacceptable, however promising the trial looked.
 
 ## When two good ideas get in each other's way
 
@@ -65,7 +63,7 @@ The analyst explained the conflict to the people making the product decisions. T
 
 Waiting had a cost. The later improvements might be valuable. If a serious defect in pickup instructions emerged, the responsible people could still fix it and record how the change affected the trial.
 
-Meanwhile, the engineers could address unrelated payment issues or investigate why customers missed collections. They didn't need to wait with their hands folded.
+Meanwhile, Priya and Maya watched a few people trying to collect orders. One customer went to the wrong entrance because the email named the building but not the collection counter. The agent helped Maya prepare a few alternative messages using the actual directions. They could ask customers to interpret the messages without exposing another live trial. Other engineers could address unrelated work.
 
 The trial had several clocks. A spike in failed email deliveries might require operations to halt exposure within minutes. Whether an uncollected order missed its deadline wouldn't be known until the deadline passed. Deploying a day sooner might start the trial a day sooner; it wouldn't shorten the observation window or conjure more customers.
 
@@ -81,19 +79,19 @@ Maya and the analyst tried the last option without changing who could authorize 
 
 The analyst compared it against her own calculations on reviewed examples, including an incomplete outcome window and missing assignments. The report had to refuse to supply a decision-ready result outside its supported conditions. It did not make the product decision.
 
-When a result for another eligible experiment was due, the product manager tried it while the analyst independently checked the result. The product manager could explain the comparison and knew when to ask for help. They agreed she could use it without a fresh analysis for that defined class of experiments. Novel designs and questionable data still went to the analyst.
+For another eligible experiment the product manager ran the report while the analyst independently checked it. She could explain the comparison and knew when to ask for help. They agreed she could use it without requesting a fresh analysis for that defined class of experiments. Novel designs and questionable data still went to the analyst.
 
 The team had found a possible way to remove a recurring handoff. They would track which requests it served, which still required help, the time to a decision and the total effort of running and maintaining the report. Chapter 6's lesson about counting the full cost applied here, too.
 
 ## A decision is part of the work
 
-The reminder trial finished without a clear answer. The observed difference in collections was small and too uncertain to settle whether the change was worthwhile. Support conversations also suggested that some customers didn't know where to go.
+The reminder trial finished without a clear answer. The observed difference in collections was too uncertain to settle whether earlier reminders were worthwhile. The product manager kept the usual timing and recorded the reason. The team didn't have to finish the deadline-extension feature merely because it had started.
 
-The product manager kept the usual reminder timing for now and chose to investigate clearer instructions next. She recorded the reason with the trial result and told the engineers working on the other proposals. They could reconsider the deadline extension rather than finish it merely because they'd started.
+They tried the clearer instructions next, using the same reviewed measurement arrangements and stable assignment, with the earlier trial finished. The product manager could retrieve the eligible comparison herself when the observation window ended. In the story, the result supported keeping the new instructions under their agreed criteria, with no observed breach of the guardrails. It didn't tell them why every order went uncollected.
 
-The team hadn't needed a new meeting for every change. It had needed the right information to reach the people who could act on it, while there was still a choice to make.
+One afternoon Maya saw a customer follow the new instructions straight to the counter. No detour to the service desk. It was the sort of small improvement that never appeared in a count of merged pull requests.
 
-Maya returned to the pull request list. One of the changes was ready to be merged, but the team now had a good reason not to make it the default.
+Priya mentioned another difficulty: a customer sometimes wanted to cancel just one item in a prepaid order and collect the rest. The shop's ordinary cancellation flow was built around the whole order. The team had set that request aside months ago because it was difficult to verify partial refunds and reservations together. With the routine measurement work taking less specialist attention on supported trials, there was a little room to investigate a harder question. Maya made a note.
 
 ## Try a different situation
 
