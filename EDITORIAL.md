@@ -2,7 +2,19 @@
 
 Write for a colleague who knows a little programming and wants to become a good engineer. Assume curiosity and intelligence, not prior familiarity with the vocabulary of software architecture, research or organizational design.
 
-This is a book people should want to read. It is also technical nonfiction: fictional situations must teach real concepts accurately. The original seven repositories are the sources of the deeper arguments. Our job is to make those arguments approachable without flattening the important distinctions or promoting untested ideas as facts.
+This is a standalone book, not a reading guide to research publications. It is also technical nonfiction: fictional situations must teach real concepts accurately. The [contributor source map](SOURCE-MAP.md) identifies the deeper arguments that inform the book. Distill those arguments into a coherent learning experience without flattening important distinctions or promoting untested ideas as facts.
+
+## Teach the insight, not the framework
+
+A reader shouldn't need to know the names of our source publications, or leave the book, to understand an explanation. Teach through Maya's choices, their consequences and the reader's own reasoning. Use ordinary engineering terms where they help; do not present a collection of named methodologies or march through each source publication in turn.
+
+For example, don't introduce a taxonomy of returns from capability investments and then send the reader to an essay about it. Show a useful test catching the same failure twice, then show how that test might help a team develop a different way to verify software. Explain the difference, including how to tell whether the earlier work made the later work easier and what it cost.
+
+Make each chapter build on earlier ones. A fact or tool introduced in Chapter 1 may matter in Chapter 6 for a new reason. Bring back enough of the earlier context to make that connection understandable. Don't rely on an unpublished chapter to establish an essential concept. If an explanation is deliberately limited, state the limit in the chapter rather than asking readers to find it elsewhere.
+
+Keep source attribution and optional exploration in the [sources and further reading appendix](sources-and-further-reading.md). Use the contributor map to check the source arguments and their limits when drafting or reviewing. An inline citation or link is appropriate when it genuinely substantiates a claim, not as a substitute for teaching it. Credit specific ideas and direct quotations where appropriate, and retain any necessary attribution when adapting material.
+
+A final test: remove every external link from the main reading path. Does the book still make sense, teach the necessary concepts and provide a satisfying reading experience? If not, repair the explanation.
 
 ## Give each chapter a reason to exist
 
@@ -16,7 +28,7 @@ Begin with a problem, a puzzling result or a choice. Let the reader see why the 
 
 Maya is a junior engineer, not an empty vessel waiting for a senior engineer to deliver a lecture. She can be impatient, observant, resourceful, mistaken or right. Let her investigate, make predictions and sometimes disagree. Her colleagues have jobs to do and constraints of their own. Good engineering is rarely a scene in which everyone agrees on a perfect answer.
 
-The shop and its people are fictional. Don't invent real customer outcomes, incidents, measurements or the author's experience. Keep the fiction technically plausible. If an example omits an important real-world complication, explain the boundary briefly or link to a deeper treatment. Never let the story imply that a payment or security change is ready for production simply because a demonstration passes.
+The shop and its people are fictional. Don't invent real customer outcomes, incidents, measurements or the author's experience. Keep the fiction technically plausible. If an example omits an important real-world complication, explain the boundary briefly in the text. An optional source may provide more depth, but it cannot supply a missing essential qualification. Never let the story imply that a payment or security change is ready for production simply because a demonstration passes.
 
 Use humor sparingly. A dry observation about a confusing log message or a surprising bug is welcome. A joke at a junior engineer's expense is not. Avoid sitcom dialogue, exaggerated villains, forced punchlines and a senior character who always has a clever answer.
 
@@ -52,7 +64,6 @@ Use these devices when they fit, not as a rigid template:
 - **Spot the problem.** Offer a small flawed change, claim or test the reader can examine.
 - **Something worth remembering.** End a difficult explanation with a useful, specific insight, without repeating it throughout the chapter.
 - **Try it at work.** Suggest one bounded question or action that fits ordinary engineering work and respects team authority.
-- **Down the rabbit hole.** Link a small number of relevant original articles for a reader who wants more depth.
 
 Exercises should have an approachable starting point and give the reader a chance to think before displaying a possible answer. GitHub's collapsible details blocks work for this. A transfer exercise should change something consequential about the situation, rather than simply ask the reader to apply the same recipe to a renamed object. Accept alternative answers that identify assumptions and support their reasoning.
 
@@ -62,7 +73,8 @@ A chapter is ready for review when:
 
 - The story has a credible problem, decision and consequence; its central insight can be stated plainly.
 - The opening makes a reader want to find out what happens. Unfamiliar terms are explained at the point of need, and the text is short enough for the idea.
-- Technical claims have been checked against appropriate source material; limits of examples, fictional data and research hypotheses are visible. Link original work rather than silently reproducing it.
+- Technical claims have been checked against appropriate source material; limits of examples, fictional data and research hypotheses are visible. Sources and any necessary attribution are recorded.
+- The reader can understand the chapter and attempt its exercise without consulting external material. The chapter advances the book's learning journey rather than summarizing a named framework.
 - The main exercise can be attempted with the knowledge in the chapter, and its suggested answer actually addresses the question.
 - Illustrations have descriptive alternatives, labels are readable, relative links resolve and the chapter can be read without any particular AI tool.
 - A separate editorial pass has removed generic filler, repeated conclusions, implausibly neat dialogue and unnecessary terminology.
