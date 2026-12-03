@@ -84,7 +84,7 @@ Leo also found an assumption Maya had missed: the helper had silently placed bot
 
 To check whether understanding transfers, change a condition that makes a familiar explanation insufficient. Ask for a prediction and its reason, then see whether the learner can design a check that would reveal a wrong answer.
 
-An agent can prepare variations, challenge an explanation and help set up experiments. It doesn't learn on your behalf. Make sure you can still investigate with the ordinary tools your team depends on when the agent is unavailable. Reading code, programming, debugging and understanding data remain useful skills.
+An agent can prepare variations and challenge explanations. It doesn't learn on your behalf. Keep practicing with the ordinary tools your team needs when the agent is unavailable.
 
 ## Something worth trying again
 
@@ -106,32 +106,50 @@ On Monday Leo sent her a link to another ticket.
 
 Maya pulled up a chair.
 
-## Try a different situation
+## One last ticket
 
-A colleague has delegated a change that lets two staff members edit a customer's delivery details. The agent's implementation saves the whole form, including fields the editor hasn't changed.
+You're on the team that builds software for a bicycle repair workshop. Customers sometimes wait weeks for an appointment, yet technicians occasionally have an empty slot when someone cancels.
 
-Both staff members load the same address. One corrects the postcode and saves; the other, whose form is still open, changes the delivery instructions and saves. The tests cover only one editor at a time.
+The ticket reads:
 
-Predict the result if each save replaces the entire stored form. How would you investigate and learn enough to review the change? What would you keep for future work, and how could you tell whether it helps another engineer?
+> When an appointment is cancelled, text everyone on the waiting list. Give the slot to the first person who accepts.
+
+The agent can implement the new notification system in a day. Its prototype keeps a list of available slots separate from the existing booking system. The booking system is the authoritative record of which appointments are confirmed. It must never confirm more than one repair for the same technician and time slot.
+
+The workshop already has a messaging service. Some customers on the list can only receive calls, and some need a day's notice to arrange transport. When the messaging provider times out, staff don't always know which messages have arrived. The receptionist spends much of the afternoon checking the booking and messaging screens.
+
+You have two days with the agent and a colleague, but limited time from the receptionist.
+
+What would you do first? Explain what would make you continue, change course or stop. Then describe what you would want to be true of the workshop's software, team and service after the work, beyond simply having closed the ticket.
+
+Before reading on, make a decision about the proposed design and name at least one observation or experiment that might change your mind. You don't need a complete implementation.
 
 <details>
 <summary>One possible answer</summary>
 
-The second save could restore the old postcode because it includes the unchanged value from the second editor's original form. This is a different problem from applying the same inventory adjustment twice: the two edits are both legitimate, but one can overwrite the other.
+The workshop wants to use more of its repair capacity and help people get appointments sooner. Sending more texts isn't the outcome. Find out how many empty slots could actually be filled, why people cancel, and which customers could accept at short notice. The receptionist may already know that cancellations tend to arrive too late.
 
-Reproduce the sequence with a synthetic record and inspect the saved values after each request. Establish with the responsible people whether independent field changes can be combined or whether stale edits should be rejected and reconsidered. A version check that detects an intervening update, or a bounded field-specific change, might be suitable. Combining an address assembled from different edits may itself produce an invalid address, so don't assume that retaining both changes is always correct.
+If there is enough demand, compare a few small alternatives: a staff-assisted offer to an eligible person, an offer to several consenting customers, or asking customers when they join the list how much notice they need. Sketch the choices with staff before building all three. People responsible for the service need to decide what fair access means.
 
-Try a case with two conflicting changes to the same field, and check that the chosen behavior handles both it and the independent changes. Read and debug enough of the storage behavior to explain why the proposed mechanism works. An agent can help prepare a test without deciding the expected behavior for you.
+Keep the existing booking system in charge of confirmed appointments. A separate list can help identify candidates, but mustn't be another authority that can confirm a booking. For example, route acceptance through a protected operation that confirms a slot only if it is still free and the offer is valid. Don't give the messaging component permission to write directly to the appointment records. Verify that boundary rather than relying on a prompt.
 
-Keep a small reproducible example if the failure is worth guarding against. Ask a colleague to use it or adapt it to an unfamiliar editing problem. Observe whether they understand the assumptions, find the relevant code and reach a justified decision with less help. Count the work required to maintain the example. A successful exercise is evidence of progress, not proof that every future change will be safe.
+Try two eligible customers accepting the same offer for a slot, including near-simultaneous requests and a lost acknowledgment after a successful booking. Exactly one can obtain the slot; a retry by that customer must not create a second appointment, and the other person must receive an accurate result. Also try a legitimate acceptance of a different slot and an expired offer. Use an isolated environment, and establish the expected behavior with workshop staff before asking the agent to build checks.
+
+Think about what the receptionist needs when things go wrong. Can staff tell whether a message was rejected or whether its delivery is uncertain? Can they see confirmed bookings independently of the message provider? Rehearse pausing automatic offers without losing confirmed appointments. A timeout isn't proof of delivery or non-delivery.
+
+If a narrow trial is justified, observe whether it fills otherwise empty repair slots and reduces waiting, without creating double bookings, unreasonable messages or unfair access. Include the receptionist's time, maintenance and people the approach can't help. If the results are poor, stop or change the approach.
+
+Keep the useful booking histories and their rationale, the reliable way to exercise competing acceptances, and the operational evidence that helped staff diagnose failures. Ask another engineer to use those things on a different problem, such as investigating appointment transfers between workshops. The old cases may help build that investigation, but transfers bring new constraints. Compare the work needed and the evidence achieved before claiming compounding. Don't build a general booking framework for a future need nobody has established.
+
+Your answer may be different. Perhaps the evidence suggests that the most useful change is a better manual procedure and no new notification system at all. The quality of your reasoning matters more than the number of features you propose.
 
 </details>
 
 ## Try it at work
 
-Choose one recent change. Alongside what you delivered, write down one decision you are now better equipped to make, and how you could demonstrate that on an unfamiliar problem. If you can't name one, choose something worth investigating next time. Arrange a little time to practice it, alone or with a teammate.
+Think of a recent change and something else your team has wanted to do but couldn't justify. What did you learn from the change? Could a small investment in that understanding, a check or a software boundary make the other task worth investigating? Discuss it with a colleague. Name how you'd find out, what it would cost and when you'd stop.
 
-Keep a useful result when there's a reason to expect it will help. Revisit it when the assumptions change. And keep looking for worthwhile work that your growing understanding makes possible.
+If you can't see a connection yet, that's fine. Keep a useful result when there is a reason, revisit it as the assumptions change, and practice making the decisions you want to be better at next time.
 
 [Previous chapter](07-everyone-is-busy.md) · [Learning path](../learning-path.md) · [Home](../README.md)
 
