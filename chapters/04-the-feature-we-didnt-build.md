@@ -28,7 +28,7 @@ She was tempted to finish the new worker anyway. It worked, and she was rather p
 
 It might still make sense to keep two workers. But it was a cost she hadn't considered.
 
-Maya remembered the payment fix in Chapter 1, where a closer look at the problem had changed the solution. This time she didn't need to reopen the product decision. She understood what the reminder should achieve. What she was reconsidering was how to achieve it.
+Unlike the payment ticket, this one had a clear goal. What Maya needed to reconsider was the technical plan.
 
 ## Find out what the shop already knows how to do
 
@@ -103,17 +103,15 @@ They chose the smaller addition. They kept the pickup and unpaid-order rules sep
 
 The agent had noticed the overlap before Maya did, but only after writing the prototype. Looking through earlier reviews, Maya found two similar late discoveries. In each, a mechanism that could have been useful was buried in an unrelated-looking directory.
 
-She and Jon tried a small change to the repository: a short map of existing mechanisms, with links to their tests and limitations, near the instructions the agents read when starting work. They included a request to look for relevant mechanisms and open changes before adding new ones. They didn't ask the agent to consolidate everything that looked similar.
+They added a short map of existing mechanisms near the instructions agents read at startup. A reminder worker, a CSV writer and a few other useful pieces of the system now had links to their behavior checks and limitations. The instructions asked agents to look for relevant mechanisms and open changes before building new ones, not to consolidate everything that looked similar.
 
-They tried a fresh agent session on a different, isolated assignment: add a staff reminder about an outstanding return. Using the revised repository, it found the worker early and checked whether the return reminder could fit its rules. A session using the earlier repository and the same model and task had missed it. The result was promising, not proof that the guidance would always help. They kept the small change and agreed to watch for further misses or needless interruptions.
+They tried two fresh sessions with the same model on the same isolated assignment: add a staff reminder about an outstanding return. With the old repository, the agent missed the existing worker. With the map, it found the worker early and checked whether the return reminder could fit. One comparison didn't settle the question, but it gave them a reason to try the map on real work and watch for misses or needless detours.
 
-Maya could allow the agent to investigate a small alternative within the team's agreed technical boundaries. She couldn't allow it to quietly omit reminders, change the pickup policy or weaken safeguards to make the alternative easier to implement. Those decisions belonged to the people accountable for them.
+Agents could investigate alternatives within agreed boundaries, but not quietly change the pickup policy or weaken safeguards. And a straightforward task didn't need to turn into an architecture investigation. Reconsidering a plan has a cost, too.
 
-Nor would she want the agent to stop and propose a new architecture on every ticket. If a straightforward change fits the existing design and there is no reason to suspect a problem, carrying on may be the most economical choice. Reconsidering a plan has a cost, too.
+Maya recorded why they'd chosen the existing worker and what the comparison couldn't establish. The map would need updating as the software changed. Instructions helped guide the agent; permissions and integration checks enforced the boundaries of its work.
 
-Maya recorded why the team had chosen the existing worker and what the comparison couldn't establish. The repository map pointed to the relevant behavior checks, not just a list of modules. Its entries would need updating when the software changed. The instructions could help the agent choose a plan; actual permissions and integration checks still enforced the boundaries of its work.
-
-The pickup reminder shipped after review. The new service did not. Nor would the next agent have to begin by discovering the reminder machinery from scratch. The morning's work had improved the way future work could begin.
+The pickup reminder shipped after review. The new service did not. On the next related task, the agent would have a much better place to start.
 
 ## Try a different situation
 
