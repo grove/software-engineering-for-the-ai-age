@@ -14,9 +14,10 @@ This illustrated book is for early-career engineers and anyone learning to work 
 
 - **[Chapter 1 — The bug that passed every test](chapters/01-more-than-writing-code.md)**: One payment, two charges, and a deceptively simple fix. Can you spot what the agent missed?
 - **[Chapter 2 — The code you didn't write](chapters/02-the-code-you-didnt-write.md)**: Two copies of the same shop disagree about the last coffee grinder in stock. Can you explain why?
+- **[Chapter 3 — Who checks the checker?](chapters/03-who-checks-the-checker.md)**: Maya deliberately breaks a delivery-price calculation. The tests congratulate her.
 - **[The learning path](learning-path.md)**: See how the chapters build on each other.
 
-The first two chapters are available. The remaining six are planned.
+The first three chapters are available. The remaining five are planned.
 
 ## How to use this guide
 
