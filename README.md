@@ -2,15 +2,17 @@
 
 *An illustrated, practical guide to becoming a software engineer in a world where AI can write code.*
 
-You've asked a coding agent to fix a bug. It has changed twelve files, all the tests pass, and it's ready to open a pull request. How do you know whether the change is right? What if it has solved a different problem from the one the customer had?
+Your coding agent has fixed a bug. All the tests pass. There is just one problem: its fix also prevents some customers from paying.
 
-Writing code is an important engineering skill. So are understanding what people need, making decisions under uncertainty, knowing what evidence to trust, and leaving software in a condition that others can change. As implementation becomes easier to delegate, these skills become especially important.
+How would you find out before merging? What would you ask the agent to do differently? And what could you learn from the experience that would help on your next ticket?
+
+This book explores those kinds of questions. Writing code is an important engineering skill; understanding what the code ought to do is another. As you follow Maya through her first year on a product team, you'll practice both.
 
 This guide is for early-career engineers, people learning to work with AI coding agents, and mentors helping them develop engineering judgment. You don't need an AI subscription or a particular programming language to follow the examples. Some familiarity with functions, tests and Git will help; unfamiliar engineering terms are explained as they arise.
 
 ## Start here
 
-- **[Chapter 1 — More than writing code](chapters/01-more-than-writing-code.md)**: A customer has been charged twice. Follow a junior engineer from the initial report to a verified fix, and see what the team could learn for future work.
+- **[Chapter 1 — The bug that passed every test](chapters/01-more-than-writing-code.md)**: One payment, two charges, and a deceptively simple fix. Can you spot what the agent missed?
 - **[The learning path](learning-path.md)**: See the planned chapters, what you will practice and how they connect.
 
 Only the first chapter is available so far. The remaining chapters are a proposed learning path, not a completed course.
@@ -40,6 +42,8 @@ The original publications remain independent and retain their own arguments and 
 ## Help improve the guide
 
 If a chapter is confusing, tell us where you got stuck, what you expected to happen, and what example would have helped. If you're mentoring someone, ask them to explain or apply an idea without repeating the chapter's wording. Feedback from early-career engineers should shape the next chapters.
+
+Writing or reviewing a contribution? Read the [editorial guide](EDITORIAL.md) first. It describes the book's voice, teaching approach, illustration conventions and quality checks.
 
 [Open an issue](https://github.com/grove/software-engineering-for-the-ai-age/issues) with feedback, counterexamples or corrections. Please use fictional or appropriately anonymized examples; don't share customer data, confidential source code or credentials.
 

@@ -6,16 +6,16 @@ The chapters follow Maya, a fictional junior engineer on an online shop team. Yo
 
 ## Eight chapters
 
-| Chapter | Situation | What you should be able to do afterward |
+| Chapter | Situation | One idea worth taking away |
 |---|---|---|
-| **1. [More than writing code](chapters/01-more-than-writing-code.md)** | A customer is charged twice. | Separate the problem, proposed solution, correctness evidence and customer outcome. Identify something useful to retain. |
-| 2. Working with AI without losing understanding *(planned)* | An agent writes a large change Maya cannot explain. | Predict behavior, delegate a bounded task, inspect its result and explain what could go wrong. |
-| 3. How do you know it works? *(planned)* | Tests pass, but a payment fails in an unfamiliar situation. | Identify a guarantee, create an independent check and explain what the check does not establish. |
-| 4. When the plan is wrong *(planned)* | Two changes solve the same problem in different parts of the codebase. | Look for existing mechanisms, compare alternatives, and know when to change course or ask for a decision. |
-| 5. Leave the system in better shape *(planned)* | A small order change requires editing several services. | Reason about boundaries, complexity, removal and the cost of changing software later. |
-| 6. Make the next problem easier *(planned)* | A retained payment example might help with a different recovery check. | Distinguish saving an artifact, recurring reuse and evidence that an earlier investment helps develop a new capability. |
-| 7. See the whole system *(planned)* | Faster implementation leaves releases waiting for review and product experiments waiting for evidence. | Identify a bottleneck, understand cross-team responsibilities and distinguish a shipped feature from an improved outcome. |
-| 8. Become better at becoming better *(planned)* | Maya helps the team choose its next improvement. | Propose a small capability investment, name its costs and limits, and test whether it helps on unfamiliar work. |
+| **1. [The bug that passed every test](chapters/01-more-than-writing-code.md)** | An apparently sensible fix for a duplicate payment breaks another part of the payment flow. | The ticket may already contain a guess at the solution. Find the problem behind it. |
+| 2. The code you didn't write *(planned)* | Maya has to explain an agent's large change to a teammate. | Delegating implementation doesn't give you understanding. Practice prediction, inspection and explanation. |
+| 3. Who checks the checker? *(planned)* | A test suite accepts a deliberately broken implementation. | Judge evidence by what it can establish and what it could disprove. |
+| 4. The feature we didn't build *(planned)* | A proposed feature overlaps with something the shop already has. | A good engineer can change a technical plan when evidence supports a better one. |
+| 5. Why deleting code can be progress *(planned)* | A small order change requires editing several services. | The cost of software includes keeping it understandable, dependable and changeable. |
+| 6. The bug that kept paying us back *(planned)* | A retained payment example helps with a different recovery investigation. | Reuse is useful; compounding is a further claim about developing a new capability. |
+| 7. Everyone is busy. Why is nothing moving? *(planned)* | Faster coding leaves reviews waiting and product experiments competing for attention. | A faster part does not guarantee a faster whole; evidence needs to reach the people who can act. |
+| 8. The engineer you are becoming *(planned)* | Maya and her colleagues decide which improvement to invest in next. | Develop your judgment through practice and test whether your investments help with unfamiliar work. |
 
 These are planned topics. Their order and scope may change after readers try the first chapters.
 
@@ -49,9 +49,9 @@ The following readings are optional and deliberately connected to concrete quest
 
 ## How we'll develop the guide
 
-Each chapter should start with a specific situation, show a tempting approach and its limitations, teach a better way to reason, offer a short exercise with a suggested answer, and link to the original sources. Introduce technical language only when the reader has a reason to need it.
+The [editorial guide](EDITORIAL.md) is the standard for new chapters. Give each chapter one central insight, a situation in which it matters, and an opportunity for the reader to discover or apply it. Use technical language when it helps explain something the reader has encountered, not because it appears in the source material.
 
-Before adding many chapters, try Chapter 1 with a few early-career engineers. Ask them to predict a result before seeing the answer, describe the problem in their own words, and apply the idea to a different situation. Observe where they need hints. Reading completion and positive feedback do not by themselves show learning.
+Before adding many chapters, try Chapter 1 with a few early-career engineers. Ask them to read the chapter without interruption, then explain Maya's mistake and tackle the shipping exercise without hints. Observe where they need help and ask what they found interesting, confusing or slow. Reading completion and positive feedback do not by themselves show learning.
 
 No reader sessions have been conducted for this guide yet. The initial chapter is an educational hypothesis: a concrete story followed by an unfamiliar problem may help readers develop transferable judgment. Revise it if readers struggle, and avoid collecting personal or employer-confidential information in feedback.
 

@@ -1,213 +1,138 @@
-# Chapter 1 — More than writing code
+# Chapter 1 — The bug that passed every test
 
-*What does it mean to solve a problem, rather than just finish a ticket?*
+Maya had been on the online shop team for three weeks when she received a ticket marked urgent.
 
-Meet Maya, a junior engineer on a team that runs a small online shop. All the situations in this chapter are fictional. You can follow along without writing or running any code.
+> Disable automatic payment retries. Customer charged twice.
 
-By the end, you should be able to explain the difference between a problem, a proposed change, evidence that the change works, and evidence that it helped. You'll also see how a fix can leave something useful for the next engineer.
+She asked her coding agent to investigate. It found the retry logic, removed it, and ran the tests. Everything was green. The patch was small enough to review before her coffee got cold.
 
-## The situation: one order, two charges
+Maya was halfway through writing the pull request description when a detail bothered her. If retrying was such a bad idea, why had someone added it?
 
-On Monday morning, Maya finds a ticket:
+She searched the Git history. An old commit mentioned unreliable connections to the payment provider. Its author was on holiday. The code, as usual, did not know it was supposed to explain itself.
 
-> A customer paid for one order, but their bank statement shows two charges. Please fix the payment service.
+*This is a fictional story. The payment examples are simplified; real payment integrations require provider-specific guarantees, independent checks and authorized review.*
 
-She opens the codebase and asks an AI coding agent to investigate. It suggests disabling retries in the payment service, changes a few files, and reports that all the existing tests pass.
+## What does a timeout actually tell you?
 
-Maya is tempted to open the pull request. Her colleague asks a question first.
+Maya opened the shop's payment simulator. It was a local program that pretended to be the payment provider, so she could try things without charging anybody's card.
 
-"What happens if the payment provider receives a charge request, but we don't receive its reply?"
+The shop sends a request to the provider and waits for a reply. If no reply comes within a certain time, it reports a *timeout*. The old code tried the request again. Engineers call this a *retry*.
 
-Maya isn't sure. And that is a good reason to investigate before merging.
+Maya asked the simulator to lose the first request. The provider never received it. With the agent's fix, the payment stopped there. No money had been collected.
 
-## 1. A ticket is not necessarily the problem
+Then she tried a different failure. This time the provider received the request and recorded the charge. Only the reply was lost.
 
-The ticket suggests that the payment service needs a fix. The agent suggests that retries should be disabled. Neither is the problem itself.
+From the shop's point of view, both failures looked exactly the same.
 
-The problem is that a customer who owes one payment may be charged more than once.
+![Two payment histories. In the first, the request is lost before it reaches the provider; zero charges. In the second, the provider charges once but its reply is lost. The shop observes a timeout in both.](../assets/illustrations/payment-timeout.svg)
 
-A retry means asking a system to perform an operation again after a failure or an uncertain result. It is useful when a request doesn't reach its destination. It becomes dangerous when the operation has already succeeded, but the sender doesn't know it.
-
-Here are two possible histories:
-
-```text
-A. Request never reaches the provider
-
-   Shop  ---- request ----X    Provider
-   Shop  ---- retry -------->  Provider
-                               Charge happens once
-
-B. Provider charges, but the reply is lost
-
-   Shop  ---- request ------>  Provider
-                               Charge happens
-   Shop  <--- reply ------X    Provider
-   Shop  ---- retry -------->  Provider
-                               Possible second charge
-```
-
-Disabling retries might prevent the second charge in history B. But it might also mean that a valid payment never happens in history A. A green test suite does not tell Maya whether these histories were tested.
-
-Pause here and predict what would happen in both histories if the shop stopped retrying requests.
+**What happens next?** Imagine that the shop sends the original payment request again in each history. Assume the provider treats each request as a separate charge. Predict the number of charges in both cases, then compare your answer.
 
 <details>
-<summary>Compare your prediction</summary>
+<summary>Reveal the prediction</summary>
 
-In A, there may be no payment at all. In B, there may be one charge that the shop still doesn't know about. Removing retries does not resolve the uncertainty about the original request. The right solution depends on the actual payment contract and how the shop can recover an uncertain result.
+In the first history, the retry could produce the first and only charge. In the second, it could produce a second charge. If the shop never retries, the first customer might not be able to pay, while the second customer's payment might still be missing from the shop's records.
+
+The same error message can describe two very different things that happened in the world.
 
 </details>
 
-Maya needs to establish the behavior the shop promises, not simply remove a line of code.
+Maya took the simulator results to Jon, a teammate who had worked on payments before.
 
-## 2. Understand the rule before choosing a solution
+"I can stop the duplicate charge," she said, "but I can also stop someone paying. Which behavior are we supposed to preserve?"
 
-Maya talks to her teammate and the people responsible for payments. They explain the intended behavior: repeated attempts to collect the *same authorized payment* must not produce duplicate charges. A legitimate second purchase must still be payable.
+Jon suggested checking the provider's records whenever a request timed out. Maya asked what would happen if the provider could not yet say whether the original charge had succeeded.
 
-That distinction matters. "Never charge this customer again" would be an obviously bad fix. "Never charge this order twice" could also be wrong if the business supports deposits or multiple legitimate payments for an order.
+They looked up the payment contract. Jon's suggestion might help in some circumstances, but it wasn't enough on its own.
 
-Engineers call a rule that must hold across a set of situations an **invariant**. Here, the team needs to establish exactly which payment a request belongs to and what guarantees the provider supports.
+The team needed a clearer rule.
 
-Maya investigates a possible solution: send the same stable payment identifier with each retry of the same payment. If the provider supports reliable deduplication within the relevant conditions, it can recognize the repeated operation and return its existing result rather than charge again. This property is related to **idempotency**: repeating an operation has the same intended effect as performing it once.
+## A problem hidden inside a solution
 
-Maya must check the provider's contract, the identifier's lifetime and what happens when the application restarts or the provider's outcome is uncertain. A local flag or a newly generated identifier on each retry would not, by itself, guarantee safe payment behavior. Real payment systems have more failure cases than this teaching example.
+Look back at the ticket: *Disable automatic payment retries.*
 
-She asks the agent to investigate existing payment identifiers and supported recovery mechanisms before proposing a change. She gives it the intended rule, not just the instruction to disable retries.
+That is an instruction about the code. It does not say what the customer needs. Somebody, probably in a hurry, had already guessed how to solve the problem.
 
-The original plan may turn out to be unnecessary. Perhaps a safe mechanism already exists elsewhere in the codebase.
+Maya asked Priya, who handled payment-related support cases, what should happen if a customer needed to pay twice. Priya pointed out that a customer might be making two completely different purchases. Some orders could even involve more than one legitimate payment.
 
-## 3. Know what the evidence establishes
+"One charge per customer" was certainly wrong. "One charge per order" wasn't quite right either.
 
-The agent proposes a change. Maya asks how to check it.
+They agreed on a more useful statement:
 
-She writes down cases based on the intended behavior before reviewing the agent's tests:
+> Repeating an attempt to collect the same authorized payment must not create another charge. A different legitimate payment must still be possible.
 
-| Situation | Expected behavior |
+This kind of rule is called an *invariant*: a property you require to hold across the relevant situations. How you preserve it is an engineering decision, but you first need to know what the rule means.
+
+Maya changed the question she was asking the agent. Instead of asking it to remove retries, she asked it to find how the shop identified payments, what the provider guaranteed, and where the two timeout histories could be reproduced.
+
+That left room for a better solution.
+
+For example, some payment providers allow you to send a stable identifier with a payment request. Send the same identifier for another attempt at the same payment, under the provider's documented conditions, and it can recognize the repeated request instead of collecting the money again. Repeating an operation without repeating its intended effect is called *idempotency*.
+
+The details matter. An identifier generated afresh on every retry wouldn't help. A guarantee that expires after a day might not cover a retry next week. A restarted application must still know which payment it was attempting. Maya and Jon would have to check those conditions before choosing an implementation.
+
+Notice the difference between this investigation and her original patch. They were no longer looking for a line of code to remove. They were working out what the shop should promise its customers.
+
+## The green tests
+
+Maya went back to the tests. They covered a successful payment and an ordinary payment failure. Neither exercised the two histories she'd tried in the simulator.
+
+The agent hadn't lied when it reported that all the tests passed. The tests just hadn't asked the important question.
+
+Before asking for another implementation, Maya wrote down the expected results:
+
+| Case | What should happen? |
 |---|---|
-| First authorized payment succeeds. | The customer is charged once. |
-| The same payment is retried after a successful charge and a lost reply. | No additional charge for that payment; the shop can resolve the result under the provider's contract. |
-| The first request never reaches the provider. | A permitted retry can complete the payment. |
-| The customer makes a separate legitimate payment. | The second payment is not incorrectly suppressed. |
+| The first payment request succeeds. | One charge. |
+| The request is lost before reaching the provider. | A permitted retry can complete the payment. |
+| The provider charges once, but the reply is lost. | No extra charge for that payment; the shop can resolve the uncertain result. |
+| The customer makes a separate, legitimate payment. | It is not blocked by the earlier payment. |
 
-Maya also wants a check to fail against a deliberately incorrect implementation. Otherwise, a test that claims to detect duplicates might never actually detect them.
+Her team could turn those expectations into checks and see whether they rejected the original buggy behavior as well as the proposed removal of retries. Chapter 3 will explore how to make checks convincing.
 
-This is the idea of **independent verification**: the evidence should not simply repeat the assumptions in the implementation. A test based on the business rule, a provider's documented behavior or a reviewed example can be more informative than one that only reproduces the code's current result.
+Maya kept the new cases with her pull request. They gave her reviewer something rather more useful than the words "all tests pass."
 
-Maya still needs experienced review, appropriate integration tests and the team's normal release controls. She doesn't use real card details, customer information or live payment credentials to experiment with an agent.
+In this story, the team eventually finds a suitable fix, verifies it with independent evidence and releases it using the shop's normal payment and operational safeguards. Priya continues to handle affected customers. The people monitoring the service watch for both repeated charges and legitimate payments failing.
 
-A passing test suite establishes something about the behavior that was tested. It does not establish that the entire system is safe or that customers' problems have disappeared.
+It will take real observations to know whether the customer problem has improved. Fewer complaints alone would not establish that; there might simply have been fewer purchases. A tested implementation and a good outcome are different things.
 
-## 4. Shipping is not the end
+Maya also keeps the two timeout histories as a small reviewed example for future work. In later chapters, we'll find out what it can help the team do.
 
-Assume, for the rest of the story, that Maya's team finds an appropriate fix and obtains the required review and verification evidence.
+Her first patch had been quick. Asking why retries existed took longer. It was still a good use of a morning.
 
-The people responsible for operating the shop release the change according to their normal procedures. They monitor for unexpected payment failures and duplicate charges and know when to stop or reverse the rollout.
+## Try a different ticket
 
-Product and support also need to know whether the customer's problem is improving. That involves looking at eligible payment attempts, reviewing duplicate-charge reports and handling affected customers appropriately. A decrease in reports alone might reflect fewer transactions or a change in reporting rather than a safer payment flow.
+The following week a report arrives from the warehouse:
 
-The work extends beyond writing code:
+> Duplicate shipping instructions. Ignore any instruction received within five minutes of the previous one.
 
-```text
-Problem → Hypothesis → Context → Agent Execution
-     ↑                                  ↓
- Learning ← Observation ← Production ← Verification
-```
+Two customers place legitimate orders a minute apart. A failed delivery acknowledgment causes an earlier instruction to be resent six minutes later.
 
-- **Problem:** Understand whose situation is going wrong.
-- **Hypothesis:** Propose a change that might improve it.
-- **Context:** Discover the rules, existing software and relevant evidence.
-- **Agent Execution:** Investigate or implement a candidate solution.
-- **Verification:** Check whether it meets the requirements.
-- **Production:** Introduce the change safely into the running system.
-- **Observation:** Find out what happens in actual use.
-- **Learning:** Update what you believe and decide what to do next.
-
-This is a simplified picture of the value creation loop described in [Adaptive Value Creation](https://github.com/grove/adaptive-value-creation). It is not a fixed sequence of departments. Maya already learned something while investigating the lost reply, well before release.
-
-Different people contribute different kinds of knowledge. Support understands customer reports. Product helps decide which outcomes matter. Engineering understands the software and its constraints. Operations helps keep the running service safe. A junior engineer is part of this system, not responsible for every decision in it.
-
-## 5. Make the next problem easier
-
-After the fix, Maya has something else worth considering: a clear description of the failure and a way to reproduce it without real payments.
-
-If the team preserves a useful, reviewed test for this case, the next engineer may be able to detect the same failure before a release. That is a recurring return on the investment.
-
-Months later, the team might need a new capability: comparing a replacement payment implementation against behavior that customers rely on. The retained case could contribute to a comparison tool, alongside many other cases and new evidence.
-
-```text
-Fix a problem
-      |
-      +--> Immediate value: avoid a particular duplicate charge
-      |
-      +--> Retain a useful case and check
-                    |
-                    +--> Reuse: catch the same failure again
-                    |
-                    +--> Potential later capability:
-                         compare payment implementations
-```
-
-These benefits are different. Keeping a test is useful, but it does not prove compounding. In [Compounding Engineering](https://grove.github.io/compounding-engineering/), the stronger claim is that an earlier investment makes developing a different capability cheaper or better, after accounting for the effort of adapting and maintaining it.
-
-Maya does not need to build a payment comparison platform today. A small reproducible case may be enough. If the test becomes misleading or expensive to maintain, it should be changed or removed.
-
-The point is to notice what might help future work and decide whether retaining it is worth the cost.
-
-## Try it yourself
-
-A week later, the shop receives a different report:
-
-> A customer ordered one item, but the warehouse received two shipping instructions.
-
-An agent proposes to fix the problem by dropping every shipping instruction received within five minutes of a previous one. It says the tests pass.
-
-Spend five minutes answering these questions before opening the suggested answer:
-
-1. What is the actual problem? What has the agent assumed?
-2. Give one situation where the proposed fix could prevent a duplicate, and one where it could harm a legitimate order.
-3. What rule would you clarify with the team before choosing an implementation? What two or three cases would you test?
-4. After a verified change is released, what would you observe to see whether it helped?
-5. What could you leave behind for a future engineer? What would count as evidence that it helps build a different capability?
-
-You don't need to invent a shipping architecture. Your aim is to identify what you know, what you don't know, and the evidence that would let you decide.
+Before revealing the answer, decide what is wrong with the proposed fix. What would you want to know about the warehouse's obligations and what would you test? Could a shipping instruction legitimately be repeated for a reason other than a lost acknowledgment?
 
 <details>
 <summary>One possible answer</summary>
 
-The problem is that the warehouse may act twice on the same intended shipment. The agent has assumed that instructions close together in time are duplicates. That might catch a retry after a lost acknowledgment, but it might suppress a second legitimate shipment placed a minute later or miss a duplicate arriving six minutes later.
+The proposed five-minute rule could suppress the second customer's legitimate shipment and still allow the delayed duplicate through. Time alone doesn't tell us whether two instructions represent the same intended shipment.
 
-Clarify what identifies one intended shipment and what the business promises when instructions are retried, canceled or split. Test a repeat of the same shipment, a distinct legitimate shipment received immediately afterward, and a delayed repeat. Other cases depend on the real contract.
-
-Look for duplicate and missed shipments among comparable eligible orders, along with delivery delays, warehouse exceptions and support reports. Verify the measurement and follow the team's authorized operational procedures.
-
-A reproducible example and an independently reviewed rule might be useful to retain. Reusing that check to catch another duplicate would show recurring value. To investigate compounding, see whether those earlier cases make developing a distinct capability, such as verifying recovery after a warehouse integration is replaced, cheaper or better compared with a credible alternative. Count the adaptation work too.
-
-Your answer may differ. The important part is being able to explain which evidence would change your mind.
+Find out what identifies a shipment and whether the business permits split shipments, corrections or replacements. Test a repeat of the same intended shipment, two legitimate shipments close together, and a delayed repeat. The actual recovery behavior depends on the warehouse's contract. Don't simply copy the payment solution into shipping; the relevant identity and guarantees may differ.
 
 </details>
 
-## What did you learn?
+## Try it at work
 
-Try to explain these distinctions to a colleague without reading the chapter back to them:
+On your next ticket, find the sentence that describes what the user needs and the sentence that describes how to change the software. They may be the same sentence. If the proposed change is clear but the desired behavior isn't, ask your teammate one specific question before writing or delegating the code.
 
-- A customer problem is not the same as the implementation request.
-- Passing tests are not the same as convincing evidence of the desired behavior.
-- Correct behavior is not the same as a beneficial real-world outcome.
-- Retaining something useful is not the same as proving that future capability development improves.
+Sometimes the answer will confirm the original plan. Sometimes, as Maya found, it will change it.
 
-If you can apply those ideas to the shipping example and explain where you are uncertain, you've practiced a useful kind of engineering judgment.
+**The ticket is not necessarily the problem.**
 
-On your next real ticket, ask one extra question: **What would I need to know to be confident this change helps?** Discuss the answer with your team. Keep the investigation proportional to the stakes; a small, well-understood change doesn't need a long ceremony.
+## Down the rabbit hole
 
-## Go deeper
-
-You do not need to read everything at once. Choose the question that caught your attention.
-
-- [What would we organize engineering around?](https://grove.github.io/reimagining-software-engineering/essays/what-would-we-organize-engineering-around.html) — Why a requested feature can be only one possible answer to a problem.
-- [How Adaptive Value Creation Works](https://github.com/grove/adaptive-value-creation/blob/main/how-it-works.md) — How teams connect evidence and decisions from discovery to learning.
-- [How Self-Steering Software Engineering Works](https://github.com/grove/self-steering-software-engineering/blob/main/how-it-works.md) — How an agent can investigate a better technical path instead of blindly following a plan.
-- [Patterns of compounding engineering](https://github.com/grove/patterns-of-compounding-engineering) — Practical approaches, including a synthetic billing lab you can try when you're ready.
-- [How organizations become more capable](https://grove.github.io/compounding-engineering/foundations.html) — Why reuse, learning and compounding are different.
+- [What would we organize engineering around?](https://grove.github.io/reimagining-software-engineering/essays/what-would-we-organize-engineering-around.html) — When a feature is just one of several possible answers.
+- [How Self-Steering Software Engineering Works](https://github.com/grove/self-steering-software-engineering/blob/main/how-it-works.md) — How agents can reconsider a technical approach and prove a better one.
+- [How Adaptive Value Creation Works](https://github.com/grove/adaptive-value-creation/blob/main/how-it-works.md) — How discovery, engineering and other disciplines connect a problem to an observed outcome.
 
 [Back to the learning path](../learning-path.md) · [Home](../README.md)
 
-Chapter 2, *Working with AI without losing understanding*, is planned.
+Next: Chapter 2, *The code you didn't write* (planned).
