@@ -16,7 +16,7 @@ Maya closed the list of pull requests. It was an answer to a different question.
 
 Several changes were waiting for the shop's part-time analyst to review how their effects would be measured. She was also helping finance with its monthly report.
 
-She looked at a few recent tickets with the analyst. They found changes with no agreed measure of success, changes whose measurement events needed checking, and changes waiting for an experiment result before a decision could be made. Some had been waiting longer than they'd taken to implement.
+Maya looked at a few recent tickets with the analyst. They found changes with no agreed measure of success, changes whose measurement events needed checking, and changes waiting for an experiment result before a decision could be made. Some had been waiting longer than they'd taken to implement.
 
 Here's a small model of one part of that situation. Suppose the shop used to produce two comparable requests for measurement review per week. Its analyst could complete two. Now agents help the engineers produce five requests per week, but review capacity remains the same.
 
@@ -118,4 +118,4 @@ Pick a recent change that took much longer to reach a useful decision than it to
 
 [Previous chapter](06-the-bug-that-kept-paying-us-back.md) · [Learning path](../learning-path.md) · [Home](../README.md)
 
-Next: Chapter 8, *The engineer you are becoming* (planned).
+Next: [Chapter 8 — The engineer you are becoming](08-the-engineer-you-are-becoming.md).

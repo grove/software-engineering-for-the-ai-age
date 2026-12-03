@@ -15,6 +15,8 @@ The book draws on seven related publications. They are independent explorations 
 | Which useful practices to try on a real task | [Patterns of compounding engineering](https://grove.github.io/patterns-of-compounding-engineering/) |
 | How earlier work can help a team develop new abilities | [How organizations become more capable](https://grove.github.io/compounding-engineering/foundations.html) |
 | How discovery, delivery and observation connect to product decisions | [How Adaptive Value Creation Works](https://github.com/grove/adaptive-value-creation/blob/main/how-it-works.md) |
+| How to investigate a repeated difficulty, choose what to practice or retain, and find out whether the learning helps | [Compounding learning](https://github.com/grove/engineering-that-compounds/blob/main/essays/compounding-learning.md) |
+| How to choose and evaluate a bounded investment in a future capability | [Work through one investment](https://grove.github.io/compounding-engineering/adoption/investment-canvas.html) |
 | What kinds of work might become possible as a team develops its capabilities | [What becomes possible?](https://grove.github.io/engineering-that-compounds/essays/what-becomes-possible.html) |
 
 ## The source publications

@@ -15,9 +15,9 @@ The chapters follow Maya, a fictional junior engineer on an online shop team. Yo
 | **5. [Why deleting code can be progress](chapters/05-why-deleting-code-can-be-progress.md)** | An apparently obsolete export still serves a monthly finance import. | Removing unnecessary software can lower the cost of future changes, provided the obligations that still matter survive. |
 | **6. [The bug that kept paying us back](chapters/06-the-bug-that-kept-paying-us-back.md)** | Saved timeout histories help Maya build a rehearsal for read-only payment recovery checks. | Earlier work may make a distinct capability cheaper or better to develop; examine what was reused, what had to change and what it cost. |
 | **7. [Everyone is busy. Why is nothing moving?](chapters/07-everyone-is-busy.md)** | The shop's pickup improvements create a review backlog and compete for interpretable outcome evidence. | A faster part does not guarantee a faster whole; identify what constrains a useful decision and which dependencies can safely disappear. |
-| 8. The engineer you are becoming *(planned)* | Maya and her colleagues decide which improvement is worth their time. | Finishing a task and becoming better at future tasks are different achievements. |
+| **8. [The engineer you are becoming](chapters/08-the-engineer-you-are-becoming.md)** | An inventory return exposes a gap in Maya's understanding and an opportunity to improve future investigations. | Finishing a task and becoming better at future tasks are different achievements. Choose what to practice, what to delegate and what to retain. |
 
-Chapters 1–7 are available. The final chapter is planned.
+All eight chapters are available.
 
 ## A habit to practice with AI
 
@@ -36,8 +36,8 @@ This is a learning exercise, not a mandatory team workflow. With practice, sever
 
 The [editorial guide](EDITORIAL.md) is the standard for new chapters. Each chapter should make sense using what the reader has already learned. New ideas need a reason to appear, a clear explanation and an opportunity to put them to use. There is no required external reading.
 
-Before adding many chapters, try the opening chapters with a few early-career engineers. Ask them to explain Maya's payment mistake and tackle the shipping exercise, predict the order estimate in Chapter 2, challenge the refund check in Chapter 3, make a justified technical choice in Chapter 4's report-export exercise, evaluate the recovery-tool removal in Chapter 5, assess the proposed carrier evaluation in Chapter 6, and investigate the database-migration queue in Chapter 7, without hints. Observe where they need help and ask what they found interesting, confusing or slow. Reading completion and positive feedback do not by themselves show learning.
+Try the book with a few early-career engineers before deciding what to expand or revise. Ask them to explain Maya's payment mistake and tackle the shipping exercise, predict the order estimate in Chapter 2, challenge the refund check in Chapter 3, make a justified technical choice in Chapter 4's report-export exercise, evaluate the recovery-tool removal in Chapter 5, assess the proposed carrier evaluation in Chapter 6, investigate the database-migration queue in Chapter 7, and reason about the overlapping delivery-detail edits in Chapter 8, without hints. Observe where they need help and ask what they found interesting, confusing or slow. Reading completion and positive feedback do not by themselves show learning.
 
-No reader sessions have been conducted for this guide yet. The opening chapters are an educational hypothesis: a concrete story followed by an unfamiliar problem may help readers develop transferable judgment. Revise them if readers struggle, and avoid collecting personal or employer-confidential information in feedback.
+No reader sessions have been conducted for this guide yet. The book is an educational hypothesis: a concrete story followed by an unfamiliar problem may help readers develop transferable judgment. Revise them if readers struggle, and avoid collecting personal or employer-confidential information in feedback.
 
 [Back to the README](README.md)
