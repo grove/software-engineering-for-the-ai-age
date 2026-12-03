@@ -41,7 +41,7 @@ They agreed to investigate the instructions too, without starting two overlappin
 
 They wanted more orders collected on time, without more unwanted messages or a less reliable service. The analyst suggested a comparison. Randomly choose which customers get the 48-hour policy and which keep the 24-hour policy. Keep each customer in the same group, with enough time for either reminder, and don't change the collection deadlines.
 
-Suppose one group contains ten eligible orders. Two reminders fail to send and six orders are collected on time. Counting only the eight that got a reminder could make the result look better than it was. The comparison needs the original group of ten, including the failed sends. The analyst would account for repeat orders from the same customer and agree on how to handle cancellations, deadline changes and how much evidence was needed to make a decision.
+Suppose one group contains ten eligible orders. Two reminder handoffs fail. Six of the other eight orders are collected on time, and neither of the two is. Six out of eight (75%) looks better than six out of ten (60%). But the original group of ten is the one that matters, including the failed handoffs. The analyst would account for repeat orders from the same customer and agree on how to handle cancellations, deadline changes and how much evidence was needed to make a decision.
 
 The notification log showed handoffs to the email system, but not reliably which group an order belonged to. Collection records were elsewhere. Maya and the analyst agreed what to record and join, using the existing privacy and retention rules.
 
