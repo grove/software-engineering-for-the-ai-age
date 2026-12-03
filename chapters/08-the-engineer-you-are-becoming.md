@@ -60,11 +60,9 @@ In the simplified inventory model, they could make the transition from approved-
 
 The reservation and stock count belonged to the inventory service and could be updated in the same transactional store. They weren't trying to make a physical handover, a refund and several separate services participate in one database transaction.
 
-Maya asked the agent to investigate whether the actual database and access methods supported the required guarantees. The team would still need integration tests with competing transactions and interruptions, plus authorization checks and operational review. Maya could now explain what those tests needed to establish.
+Maya asked the agent to check what the actual database and access methods guaranteed. Before release they would need integration tests with competing transactions and interruptions, authorization checks and operational review. Maya knew what those tests needed to establish.
 
-Maya could have delegated the experiment. Writing it let her follow behavior she'd found hard to explain. Delivering a good patch and becoming better at the next investigation are different achievements. She delegated other parts she understood well enough to review.
-
-There isn't time to do that on every ticket. During an urgent incident it may be better to let an experienced colleague lead the recovery and study the case afterward. The interesting choice is which parts of the work you need to experience yourself to become better at the decisions you'll face next.
+Writing the experiment herself gave Maya a chance to follow behavior she'd found hard to explain. She delegated parts she understood well enough to review. During an urgent incident she might have let an experienced colleague lead and studied the case afterward. Here she had a chance to learn something she'd need on future tickets, and could take it.
 
 ## What should we leave behind?
 
@@ -94,11 +92,11 @@ After the return change was submitted for review, they reopened Priya's request.
 
 For a synthetic order of two $50 items with no discounts or other charges, product and finance agreed on the expected result: one reservation stays in place, the other can be released when the item is confirmed available, and the customer is owed a single $50 refund. They would need to settle more complicated pricing rules separately.
 
-Leo used the new helper to construct the two reservations. Maya adapted the payment rehearsal from Chapter 6 to explore an interrupted refund, after checking what the provider promised about refund identities and retries. The agent connected the two test setups and helped prepare two candidate workflows. The team could reject a design that released both reservations and one that repeated the refund in the same interrupted history. Finance could inspect the resulting payment events with the reporting expectations retained from Chapter 5.
+Leo used the new helper to construct two reservations. Maya adapted the payment rehearsal to explore an interrupted refund, checking the provider's documented refund identity and retry conditions first. The agent helped connect the setups and compare candidate workflows. Their checks rejected releasing both reservations and repeating the refund in the interrupted history. A candidate that preserved the other reservation and used the same refund identity on retries under the simulated contract passed these cases. Finance could inspect its payment events against the reporting expectations they'd retained.
 
-They hadn't established that either workflow was ready for production. In particular, the separate inventory and payment systems couldn't be treated as one transaction. But the earlier investigation had stalled before they could even compare the alternatives. Now they had a concrete, reviewable case on which to base a decision about the next step. Product and operations agreed to investigate a narrow staff-assisted cancellation flow, with explicit recovery checks, before considering automation.
+None of that established production readiness. Separate inventory and payment systems couldn't be treated as one transaction. But last time they'd stalled before they could compare alternatives. Now product and operations could agree to investigate a narrow staff-assisted cancellation flow, with explicit recovery checks, before considering automation.
 
-A year earlier, a request for partial cancellation would have meant an alarming tour of half-understood code. The shop still had difficult problems. It also had simpler parts, better evidence, and people who knew how to turn that evidence into the next investigation. They could take on a question that once seemed too expensive to answer.
+The shop still had difficult problems. It also had simpler parts, better evidence and people who knew how to turn that evidence into the next investigation. A question that once seemed too expensive to answer had become worth asking.
 
 Maya thought about how she would have approached the return ticket a year earlier. She probably would have asked an agent to find the expiry job, then added an inventory update and some tests. Now she knew to look at the collection shelf, not just the repository. She could follow a surprising result into a database and recognize when she needed help. There were still plenty of things she couldn't do.
 
