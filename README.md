@@ -13,9 +13,10 @@ This illustrated book is for early-career engineers and anyone learning to work 
 ## Start here
 
 - **[Chapter 1 — The bug that passed every test](chapters/01-more-than-writing-code.md)**: One payment, two charges, and a deceptively simple fix. Can you spot what the agent missed?
-- **[The learning path](learning-path.md)**: See the planned chapters, what you will practice and how they connect.
+- **[Chapter 2 — The code you didn't write](chapters/02-the-code-you-didnt-write.md)**: Two copies of the same shop disagree about the last coffee grinder in stock. Can you explain why?
+- **[The learning path](learning-path.md)**: See how the chapters build on each other.
 
-Only the first chapter is available so far. The remaining chapters are a proposed learning path, not a completed course.
+The first two chapters are available. The remaining six are planned.
 
 ## How to use this guide
 

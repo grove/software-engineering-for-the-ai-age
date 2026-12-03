@@ -9,7 +9,7 @@ The chapters follow Maya, a fictional junior engineer on an online shop team. Yo
 | Chapter | Situation | One idea worth taking away |
 |---|---|---|
 | **1. [The bug that passed every test](chapters/01-more-than-writing-code.md)** | An apparently sensible fix for a duplicate payment breaks another part of the payment flow. | The ticket may already contain a guess at the solution. Find the problem behind it. |
-| 2. The code you didn't write *(planned)* | Maya has to explain an agent's large change to a teammate. | Delegating implementation doesn't give you understanding. Practice prediction, inspection and explanation. |
+| **2. [The code you didn't write](chapters/02-the-code-you-didnt-write.md)** | Two shop servers show different stock counts after Maya delegates a feature. | Delegating implementation doesn't give you understanding. Practice prediction, inspection and explanation. |
 | 3. Who checks the checker? *(planned)* | A test suite accepts a deliberately broken implementation. | Judge evidence by what it can establish and what it could disprove. |
 | 4. The feature we didn't build *(planned)* | A proposed feature overlaps with something the shop already has. | A good engineer can change a technical plan when evidence supports a better one. |
 | 5. Why deleting code can be progress *(planned)* | A small order change requires editing several services. | The cost of software includes keeping it understandable, dependable and changeable. |
@@ -17,7 +17,7 @@ The chapters follow Maya, a fictional junior engineer on an online shop team. Yo
 | 7. Everyone is busy. Why is nothing moving? *(planned)* | Faster coding leaves reviews waiting and product experiments competing for attention. | A faster part does not guarantee a faster whole; evidence needs to reach the people who can act. |
 | 8. The engineer you are becoming *(planned)* | Maya and her colleagues decide which improvement is worth their time. | Finishing a task and becoming better at future tasks are different achievements. |
 
-These are planned topics. Their order and scope may change after readers try the first chapters.
+Chapters 1 and 2 are available. The remaining topics and their order may change after readers try the first chapters.
 
 ## A habit to practice with AI
 
@@ -36,8 +36,8 @@ This is a learning exercise, not a mandatory team workflow. With practice, sever
 
 The [editorial guide](EDITORIAL.md) is the standard for new chapters. Each chapter should make sense using what the reader has already learned. New ideas need a reason to appear, a clear explanation and an opportunity to put them to use. There is no required external reading.
 
-Before adding many chapters, try Chapter 1 with a few early-career engineers. Ask them to read the chapter without interruption, then explain Maya's mistake and tackle the shipping exercise without hints. Observe where they need help and ask what they found interesting, confusing or slow. Reading completion and positive feedback do not by themselves show learning.
+Before adding many chapters, try the opening chapters with a few early-career engineers. Ask them to explain Maya's payment mistake and tackle the shipping exercise, then predict how the order estimate behaves in Chapter 2's exercise without hints. Observe where they need help and ask what they found interesting, confusing or slow. Reading completion and positive feedback do not by themselves show learning.
 
-No reader sessions have been conducted for this guide yet. The initial chapter is an educational hypothesis: a concrete story followed by an unfamiliar problem may help readers develop transferable judgment. Revise it if readers struggle, and avoid collecting personal or employer-confidential information in feedback.
+No reader sessions have been conducted for this guide yet. The opening chapters are an educational hypothesis: a concrete story followed by an unfamiliar problem may help readers develop transferable judgment. Revise them if readers struggle, and avoid collecting personal or employer-confidential information in feedback.
 
 [Back to the README](README.md)
