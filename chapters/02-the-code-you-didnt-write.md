@@ -75,7 +75,9 @@ Maya's first prediction, back in the review, had been that both servers would sh
 
 She added a temporary log showing the server's name, whether the value came from its cache, and the expiration time. The output matched the behavior she'd traced. She then changed the purchase to happen just before the first stock read and worked through the experiment again.
 
-This time, her prediction matched the result. She removed the extra debugging code afterward; there was no need to turn every learning experiment into production logging.
+This time, her prediction matched the result. With the setup in place, the agent could prepare another variation in moments. Maya chose to restart server A before the next request. She predicted a fresh read, then checked it. In one sitting she'd explored a stale value, an expiry boundary and the loss of in-memory state. She didn't have to wait for three separate bugs to teach her those things.
+
+She removed the extra debugging code afterward; there was no need to turn every learning experiment into production logging.
 
 ## The code can be right while your explanation is wrong
 
@@ -99,9 +101,7 @@ If you can't explain why the stock display can disagree between servers, how wil
 
 ## Use the time you saved
 
-Maya could have opened another ticket as soon as the agent finished implementing the cache. Instead, she spent part of the saved time learning about the system.
-
-The agent had helped her find the relevant code, set up an experiment and change its conditions quickly. She had done the predicting, traced the unexpected result and corrected her own explanation. Those parts were important to do herself.
+Maya could have opened another ticket as soon as the cache was implemented. Instead, she spent part of the time on a kind of practice that would previously have been awkward to arrange. The agent could prepare experiments faster than she could make sense of them. That was a useful division of work: she did the predicting, traced the unexpected result and corrected her explanation.
 
 You can use an agent this way even when you aren't trying to change production code. For instance, ask it to prepare an example in which a cache entry expires, or to introduce one specific failure in a local simulator. Predict the result first. Inspect the experiment so you know what it actually does. If its answer and your prediction disagree, investigate rather than asking the agent to pick a winner.
 
@@ -109,7 +109,7 @@ Keep writing and debugging small programs yourself, too. If you're unfamiliar wi
 
 The aim is not to make every ticket a lesson lasting half a day. Pick the parts of the system where a gap in your understanding would affect a real decision. Ask a colleague when you need help, and gradually practice taking on less familiar questions.
 
-The next time Maya reviewed a change that stored data in memory, she knew to ask whose memory it was. She hadn't needed to memorize a thousand lines of code to learn that.
+The next time Maya reviewed a change that stored data in memory, she asked whose memory it was, before looking at the diff. A question she'd learned in one small experiment had become useful on a different ticket.
 
 ## Try a different situation
 
