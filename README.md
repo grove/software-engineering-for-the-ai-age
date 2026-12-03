@@ -17,9 +17,10 @@ This illustrated book is for early-career engineers and anyone learning to work 
 - **[Chapter 3 — Who checks the checker?](chapters/03-who-checks-the-checker.md)**: Maya deliberately breaks a delivery-price calculation. The tests congratulate her.
 - **[Chapter 4 — The feature we didn't build](chapters/04-the-feature-we-didnt-build.md)**: A new pickup-reminder service works perfectly in a test environment. Maya discovers that the shop may not need it.
 - **[Chapter 5 — Why deleting code can be progress](chapters/05-why-deleting-code-can-be-progress.md)**: An old export appears unused. Maya discovers a monthly obligation that isn't visible in the request logs.
+- **[Chapter 6 — The bug that kept paying us back](chapters/06-the-bug-that-kept-paying-us-back.md)**: Two saved payment histories help Maya build a way to evaluate recovery checks after a checkout interruption.
 - **[The learning path](learning-path.md)**: See how the chapters build on each other.
 
-The first five chapters are available. The remaining three are planned.
+The first six chapters are available. The remaining two are planned.
 
 ## How to use this guide
 

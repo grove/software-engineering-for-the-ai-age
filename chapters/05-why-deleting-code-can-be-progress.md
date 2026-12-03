@@ -129,4 +129,4 @@ Pick a piece of software that repeatedly makes ordinary changes more expensive. 
 
 [Previous chapter](04-the-feature-we-didnt-build.md) · [Learning path](../learning-path.md) · [Home](../README.md)
 
-Next: Chapter 6, *The bug that kept paying us back* (planned).
+Next: [Chapter 6 — The bug that kept paying us back](06-the-bug-that-kept-paying-us-back.md).

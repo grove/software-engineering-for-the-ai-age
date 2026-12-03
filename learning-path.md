@@ -13,11 +13,11 @@ The chapters follow Maya, a fictional junior engineer on an online shop team. Yo
 | **3. [Who checks the checker?](chapters/03-who-checks-the-checker.md)** | A test accepts a delivery fee calculated from the wrong rule. | A useful check can tell the difference between correct and incorrect behavior. |
 | **4. [The feature we didn't build](chapters/04-the-feature-we-didnt-build.md)** | A working pickup-reminder service duplicates the shop's existing delivery machinery. | A good engineer can change a technical plan when evidence supports a better one. |
 | **5. [Why deleting code can be progress](chapters/05-why-deleting-code-can-be-progress.md)** | An apparently obsolete export still serves a monthly finance import. | Removing unnecessary software can lower the cost of future changes, provided the obligations that still matter survive. |
-| 6. The bug that kept paying us back *(planned)* | A retained payment example helps with a different recovery investigation. | Solving one problem can make a different kind of work possible. Learn how to tell when that happens. |
+| **6. [The bug that kept paying us back](chapters/06-the-bug-that-kept-paying-us-back.md)** | Saved timeout histories help Maya build a rehearsal for read-only payment recovery checks. | Earlier work may make a distinct capability cheaper or better to develop; examine what was reused, what had to change and what it cost. |
 | 7. Everyone is busy. Why is nothing moving? *(planned)* | Faster coding leaves reviews waiting and product experiments competing for attention. | A faster part does not guarantee a faster whole; evidence needs to reach the people who can act. |
 | 8. The engineer you are becoming *(planned)* | Maya and her colleagues decide which improvement is worth their time. | Finishing a task and becoming better at future tasks are different achievements. |
 
-Chapters 1–5 are available. The remaining topics and their order may change after readers try the first chapters.
+Chapters 1–6 are available. The remaining topics and their order may change after readers try the first chapters.
 
 ## A habit to practice with AI
 
@@ -36,7 +36,7 @@ This is a learning exercise, not a mandatory team workflow. With practice, sever
 
 The [editorial guide](EDITORIAL.md) is the standard for new chapters. Each chapter should make sense using what the reader has already learned. New ideas need a reason to appear, a clear explanation and an opportunity to put them to use. There is no required external reading.
 
-Before adding many chapters, try the opening chapters with a few early-career engineers. Ask them to explain Maya's payment mistake and tackle the shipping exercise, predict the order estimate in Chapter 2, challenge the refund check in Chapter 3, make a justified technical choice in Chapter 4's report-export exercise, and evaluate the recovery-tool removal in Chapter 5, without hints. Observe where they need help and ask what they found interesting, confusing or slow. Reading completion and positive feedback do not by themselves show learning.
+Before adding many chapters, try the opening chapters with a few early-career engineers. Ask them to explain Maya's payment mistake and tackle the shipping exercise, predict the order estimate in Chapter 2, challenge the refund check in Chapter 3, make a justified technical choice in Chapter 4's report-export exercise, evaluate the recovery-tool removal in Chapter 5, and assess the proposed carrier evaluation in Chapter 6, without hints. Observe where they need help and ask what they found interesting, confusing or slow. Reading completion and positive feedback do not by themselves show learning.
 
 No reader sessions have been conducted for this guide yet. The opening chapters are an educational hypothesis: a concrete story followed by an unfamiliar problem may help readers develop transferable judgment. Revise them if readers struggle, and avoid collecting personal or employer-confidential information in feedback.
 
