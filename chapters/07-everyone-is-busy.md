@@ -2,11 +2,11 @@
 
 "Do we know if the reminders are working?" the product manager asked.
 
-Maya was ready to tell her about the changes in progress. An agent had prepared a version of the pickup reminder that would arrive 48 hours before the collection deadline instead of 24. Someone else was working on clearer collection instructions. A third proposal would give customers another day to collect their orders.
+Maya was ready to tell her about the changes in progress. An agent had prepared a version of the pickup reminder scheduled 48 hours before the collection deadline instead of 24. Someone else was working on clearer collection instructions. A third proposal would give customers another day to collect their orders.
 
 All three were attempts to solve the same problem: too many orders were going uncollected.
 
-The earlier reminder from Chapter 4 had been released, but the shop hadn't established how much it helped. Priya still heard from customers who couldn't get to the collection point in time. The team had ideas about why. It had little evidence with which to choose between them.
+The reminder from Chapter 4 had been released, but nobody had established how much it helped. Priya still heard from customers who couldn't get to the collection point in time.
 
 Maya closed the list of pull requests. It was an answer to a different question.
 
@@ -14,7 +14,7 @@ Maya closed the list of pull requests. It was an answer to a different question.
 
 ## Work waiting for more work
 
-Several of the shop's changes were waiting for its part-time analyst to review how their effects would be measured. The analyst had also been helping finance with its monthly report. Maya had assumed she could make the pickup changes ready sooner by getting her agent to do more implementation.
+Several changes were waiting for the shop's part-time analyst to review how their effects would be measured. She was also helping finance with its monthly report.
 
 She looked at a few recent tickets with the analyst. They found changes with no agreed measure of success, changes whose measurement events needed checking, and changes waiting for an experiment result before a decision could be made. Some had been waiting longer than they'd taken to implement.
 
@@ -35,23 +35,23 @@ The engineers can show that their output has increased. The analyst may be worki
 
 The step currently limiting the flow of this work is called a *bottleneck*. It need not be the slowest individual task. A short review done by one person who has many other responsibilities can hold up changes that took days to develop.
 
-Actual reviews differ in difficulty; interruptions, rejected proposals and spare capacity change the numbers. Maya wasn't interested in enforcing a limit of two changes a week throughout the shop. She wanted to find out why this particular work needed so much of one person's attention.
+Real reviews differ in difficulty, and spare capacity and withdrawn requests change the numbers. Maya wanted to understand why these particular changes needed so much of one person's attention.
 
 ## What are we trying to find out?
 
-Maya brought the pickup proposals to a conversation with product, support and analytics. The product manager wanted to test the earlier reminder first. Customers with existing collection deadlines would be reminded either at 48 hours or at the usual 24.
+Maya brought the pickup proposals to a conversation with product, support and analytics. The product manager wanted to test the earlier reminder first. Eligible orders would have enough time remaining for either policy when assigned. The collection deadline itself would stay unchanged by the trial.
 
 The question was whether more eligible orders would be collected by their deadline, without increasing unwanted messages or making the reminder service less reliable.
 
-The analyst proposed comparing groups assigned before either reminder could be sent. They would keep each customer's assignment stable, include eligible assigned orders even if a reminder failed, and agree on how to handle deadline changes, cancellations and the measurement period before starting. The team would need enough observations to distinguish a useful effect from ordinary variation.
+The analyst proposed randomly assigning customers to the 48-hour or 24-hour policy before either reminder could be sent. Each customer's assignment would stay stable. The analysis would include eligible assigned orders even if sending failed and account for repeat orders by the same customer. Before starting, they agreed how to handle deadline changes and cancellations, how long to observe, and what evidence would justify a decision.
 
 The existing notification logs could tell whether the worker handed a message to the delivery system, but not always which reminder policy a customer had been assigned. The collection records were elsewhere. Counting the orders collected after receiving an email would miss customers who never received one.
 
-Maya had been about to ask for a dashboard of the reminders sent. Instead, she and the analyst agreed on which assignment and collection events the engineers needed to record. They used the shop's existing access and retention rules and kept unnecessary customer details out of the analysis.
+Maya and the analyst agreed on the assignment and collection events to record, using existing access and retention rules without collecting unnecessary customer details.
 
 Maya asked her agent to update the proposal with the revised measurement requirements. She and her colleagues used independent examples to check that the assigned policy, current collection deadline and recorded events were correct, including cases where sending failed. The operations team checked monitoring and the ability to stop the trial. Sending the wrong deadline to a customer remained unacceptable, however promising the trial looked.
 
-The implementation work now had a clearer purpose. The analyst could see how the eventual result would be produced before the software went live.
+The team could check whether the result would be measurable before exposing customers to the new behavior.
 
 ## When two good ideas get in each other's way
 
@@ -61,15 +61,13 @@ Imagine a customer in the earlier-reminder group who gets an extra day to collec
 
 Not much on the strength of that one observation. A comparison between groups could still be informative if the changes were assigned and analyzed together appropriately. But the team had designed no such comparison. Extending deadlines also changed the meaning of the outcome they were trying to measure.
 
-The analyst explained the conflict to the people making the product decisions. They considered using separate populations, designing a joint experiment or waiting. With the shop's small volume of eligible orders, a joint experiment would have been harder to interpret within their available budget. They chose to keep the other two pickup proposals unexposed until the first trial's enrollment and outcome window were complete, then reconsider them in light of what they learned.
+The analyst explained the conflict to the people making the product decisions. They considered using separate populations, designing a joint experiment or waiting. With the shop's small volume of eligible orders, a joint experiment would have been harder to interpret within their available budget. They chose to try the reminder first, keeping the other proposals unexposed until enrollment and the outcome window were complete. The product owners recorded the decision and notified the engineers and agents working on the affected changes.
 
 Waiting had a cost. The later improvements might be valuable. If a serious defect in pickup instructions emerged, the responsible people could still fix it and record how the change affected the trial.
 
 Meanwhile, the engineers could address unrelated payment issues or investigate why customers missed collections. They didn't need to wait with their hands folded.
 
-The trial had several clocks. A spike in failed email deliveries might require action within minutes. A collection outcome couldn't be known until the relevant deadline passed. The analyst and product manager needed to wait for the agreed evidence before deciding whether the earlier reminder was better.
-
-Making the code deployable sooner wouldn't make those orders get collected sooner for the purposes of the comparison.
+The trial had several clocks. A spike in failed email deliveries might require operations to halt exposure within minutes. Whether an uncollected order missed its deadline wouldn't be known until the deadline passed. Deploying a day sooner might start the trial a day sooner; it wouldn't shorten the observation window or conjure more customers.
 
 ## Does every decision need a specialist?
 
@@ -79,23 +77,23 @@ Some questions genuinely required the analyst's judgment. A new outcome definiti
 
 For the familiar requests, the team considered three options. They could send clearer requests to the analyst, automatically prepare the standard report for her to review, or make the validated report usable directly by the product manager for a small class of experiments.
 
-Maya and the analyst tried the last option without changing who could authorize experiments or releases. They used the pickup trial's measurement checks to build a report for eligible, simple two-group comparisons. It included the assigned population, outcome estimates and their uncertainty, the agreed guardrails and explicit warnings about incomplete or invalid data.
+Maya and the analyst tried the last option without changing who could authorize experiments or releases. They used the pickup trial's measurement checks to build a report for a defined class of two-group comparisons with known assignment and outcome rules. It included the assigned population, outcome estimates and their uncertainty, the agreed guardrails and explicit warnings about incomplete or invalid data.
 
 The analyst compared it against her own calculations on reviewed examples, including an incomplete outcome window and missing assignments. The report had to refuse to supply a decision-ready result outside its supported conditions. It did not make the product decision.
 
-When the next eligible report was due, the product manager tried it while the analyst independently checked the result. The product manager could explain the comparison and knew when to ask for help. They agreed on a narrow set of circumstances in which she could use it without requesting a fresh analysis each time. Novel designs and questionable data still went to the analyst.
+When a result for another eligible experiment was due, the product manager tried it while the analyst independently checked the result. The product manager could explain the comparison and knew when to ask for help. They agreed she could use it without a fresh analysis for that defined class of experiments. Novel designs and questionable data still went to the analyst.
 
-There was now a possible way to remove a recurring handoff, rather than make it a little faster. Whether it was worth keeping would depend on how many requests it served, what exceptions occurred, and the work of maintaining the report and helping people use it. Chapter 6's lesson about counting the full cost applied here, too.
+The team had found a possible way to remove a recurring handoff. They would track which requests it served, which still required help, the time to a decision and the total effort of running and maintaining the report. Chapter 6's lesson about counting the full cost applied here, too.
 
 ## A decision is part of the work
 
-When the earlier-reminder trial finished, the result was less clear than Maya had hoped. The observed difference in collections was small and the uncertainty was too large to settle whether the change was worthwhile. Support conversations also suggested that some customers simply didn't know where to go.
+The reminder trial finished without a clear answer. The observed difference in collections was small and too uncertain to settle whether the change was worthwhile. Support conversations also suggested that some customers didn't know where to go.
 
 The product manager kept the usual reminder timing for now and chose to investigate clearer instructions next. She recorded the reason with the trial result and told the engineers working on the other proposals. They could reconsider the deadline extension rather than finish it merely because they'd started.
 
 The team hadn't needed a new meeting for every change. It had needed the right information to reach the people who could act on it, while there was still a choice to make.
 
-Maya returned to the pull request list. The earlier reminder was still a technically good change. The team had learned something useful by not making it the default.
+Maya returned to the pull request list. One of the changes was ready to be merged, but the team now had a good reason not to make it the default.
 
 ## Try a different situation
 
