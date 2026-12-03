@@ -4,15 +4,11 @@ It was nearly a year since Maya had joined the shop when a new ticket appeared.
 
 > Automatically return expired pickup orders to available stock.
 
-The person who had requested it was tired of seeing items unavailable for sale while uncollected orders occupied the shelves at the collection point.
+Uncollected orders were occupying shelves while the items remained unavailable for sale. Maya and Leo, a new engineer on the team, visited the collection point. They watched a member of staff unpack an expired order, inspect the items and put the undamaged ones back on a shelf from which new orders could be fulfilled.
 
-Maya and Leo, an engineer who had recently joined the team, visited the collection point. They watched a member of staff unpack an expired order, inspect the items and put the undamaged ones back on a shelf from which new orders could be fulfilled.
+Some items had damaged packaging. Staff were still investigating whether one order had been collected. Expiry alone didn't establish that stock was available again.
 
-Not all the items made it back to that shelf. Some packaging had been damaged. One order was still waiting for staff to investigate whether it had been collected. Expiry alone wasn't a reliable instruction to make stock available again.
-
-The product manager and the people responsible for stock agreed to try something smaller: give authorized staff a way to confirm that an item had been returned to sellable stock, without having to enter a separate inventory adjustment.
-
-Leo offered to prepare the change with his agent. Maya agreed to help him investigate the inventory side of it.
+Product and the people responsible for stock agreed to try something smaller: let authorized staff confirm an item had returned to sellable stock, without entering a separate inventory adjustment. Leo would prepare the change with his agent; Maya would help with the inventory investigation.
 
 *This is a fictional story. The inventory examples use a simplified model of one-item returns and database updates.*
 
@@ -20,19 +16,17 @@ Leo offered to prepare the change with his agent. Maya agreed to help him invest
 
 Maya had learned in Chapter 2 that a stock display could be out of date. They needed to change the actual inventory record, not the cached count shown on a product page.
 
-She and Leo worked out what should happen when someone repeated a return confirmation for an item. The shop should make that unit available once, not once for each request. The payment cases from Chapter 1 had given Maya a reason to ask about repeated actions, but she and Leo still needed to understand how the inventory service worked.
+A repeated confirmation mustn't make the same unit available twice. Chapter 1's payment cases gave Maya a reason to ask about retries; they didn't tell her how the inventory service worked.
 
-For the first experiment, they used a single reservation of one coffee grinder. The shop had no other available grinders. An authorized member of staff had confirmed that this one had physically been returned in sellable condition. The inventory service had recorded that approval against the reservation.
+In their first experiment, one reservation held one coffee grinder, with zero other grinders available. Staff had confirmed its physical return in sellable condition, and the inventory service had recorded that approval against the reservation.
 
-The agent prepared a candidate. It checked that the approved return hadn't been applied, increased the available count by one and marked the return as applied.
-
-Maya liked the simplicity. She and Leo tried running the request twice, one after the other. The second request left the count unchanged.
+The agent's candidate checked that the approved return hadn't been applied, increased available stock by one and marked the return applied. Maya and Leo tried two successive requests. The second left the count unchanged.
 
 "What if two requests get there together?" Leo asked.
 
 Maya wasn't sure. She looked at the code and found that the check, the stock increase and the status update were separate database operations.
 
-Suppose two workers receive confirmation requests for the same approved return. Here is one possible order in which their operations could happen. Each stock increase adds one to the current count, and neither worker rechecks the return status after its initial read.
+Suppose two workers receive requests for the same approved return. Each stock increase adds one to the current count; neither worker rechecks the return status after reading it. Here's one possible sequence.
 
 | Step | Worker | Operation |
 |---|---|---|
@@ -54,7 +48,7 @@ Reversing the order of the updates isn't sufficient: a worker could mark the ret
 
 </details>
 
-Maya remembered the separate operations in the payment system. She knew enough to recognize the danger, but not enough about the inventory service's database to choose a safe solution. She told Leo so.
+Maya recognized the danger, but didn't know enough about the inventory service's database to choose a safe solution. She told Leo so.
 
 ## Choosing some work to do yourself
 
@@ -62,45 +56,43 @@ An agent could suggest a fix in seconds. Maya wanted to understand why it would 
 
 She and Leo spent a little time with a local database, synthetic inventory records and two small programs they could stop at particular steps. Maya wrote the first experiment herself. Leo predicted the results and tried a different sequence of operations. They checked the database documentation and discussed the results with Jon.
 
-They learned that a database *transaction* can group changes so that either all of them take effect or none do. That alone doesn't ensure two concurrent requests can't both decide to apply a return. The decision about which request is allowed to change the count needs protection too.
+A database *transaction* can group changes so that either all take effect or none do. That alone doesn't ensure two concurrent requests can't both decide to apply a return. The decision about which request may change the count needs protection too.
 
 In the simplified inventory model, they could make the transition from approved-but-not-applied to applied conditional on the current state, and increment the count only if that transition succeeded, in the same transaction.
 
 The reservation and stock count belonged to the inventory service and could be updated in the same transactional store. They weren't trying to make a physical handover, a refund and several separate services participate in one database transaction.
 
-Maya asked the agent to investigate whether the real database and access methods supported the required concurrency and failure behavior. She could now evaluate the proposed approach with more understanding than she'd had an hour earlier. The team would still need actual integration tests, including competing transactions and interrupted requests, plus the usual authorization checks and operational review.
+Maya asked the agent to investigate whether the actual database and access methods supported the required guarantees. The team would still need integration tests with competing transactions and interruptions, plus authorization checks and operational review. Maya could now explain what those tests needed to establish.
 
-Maya could have delegated the little experiment. Writing it gave her a chance to follow a piece of behavior she'd previously found hard to explain. She delegated other parts that she understood well enough to review.
+Maya could have delegated the experiment. Writing it let her follow behavior she'd found hard to explain. Delivering a good patch and becoming better at the next investigation are different achievements. She delegated other parts she understood well enough to review.
 
 There isn't time to do that on every ticket. During an urgent incident it may be better to let an experienced colleague lead the recovery and study the case afterward. The interesting choice is which parts of the work you need to experience yourself to become better at the decisions you'll face next.
 
 ## What should we leave behind?
 
-The return investigation had required a surprising amount of setup. Before trying one stock update, they'd had to construct an order, reserve its stock and record an approved return in the test environment.
+Before trying one stock update, they'd had to construct an order, reserve stock and record an approved return in the test environment.
 
-Maya wondered how many other inventory checks had been awkward for the same reason. She asked an agent to examine a few recent changes and point to where engineers had struggled to construct test states. It found several likely examples, including one that turned out to be about an unclear cancellation rule. A better fixture wouldn't have answered that question.
+Maya asked an agent to find recent changes where engineers had struggled to construct inventory test states. One apparent example turned out to be about an unclear cancellation rule. Easier test setup wouldn't have answered that question.
 
 Maya watched Leo prepare another inventory test. He understood the expected result, but needed help creating a reservation. That supported a narrower idea: make the relevant test states easier to construct.
 
-The team had previously put aside an investigation into changing its reservation logic because it was so difficult to verify the awkward cases. Perhaps reducing that difficulty would make the investigation worth trying again.
+The team had postponed investigating partial cancellations of multi-item orders because it was difficult to check what happened to the remaining reservations. Easier setup might make that investigation affordable, without lowering the standard of evidence.
 
-They discussed the work competing for their time. Product had deferred one of the pickup proposals from Chapter 7. The team agreed to use part of the available engineering time on a small experiment, rather than commission another feature or build a general simulator for the shop.
+Product had deferred one of the pickup proposals from Chapter 7. The team agreed to spend some of the available engineering time on an experiment, rather than commission another feature or build a general simulator.
 
-They allowed half a day to make it easier to create a few reviewed inventory situations and run checks against them. Leo would try the result on the next relevant change. The inventory team would maintain it only if people could use it without obscuring the underlying state or losing confidence in the checks.
+They allowed half a day to make a few reviewed inventory situations easy to construct and check. Leo would try the result on the next relevant change. They'd compare setup effort, help needed and the quality of the checks, including build and upkeep time. If it hid important details or didn't address the difficulty, they'd revise or remove it. They agreed to revisit the experiment in a month, even if no suitable ticket appeared.
 
-They would compare setup effort, help needed and the quality of the checks, including the time spent building and maintaining the helper. If the next difficulty turned out to be unclear rules rather than setup, they would reconsider. They also agreed to revisit the experiment in a month even if no suitable ticket appeared.
-
-That was a small investment in something they wanted to be able to do, with a limit on what they were willing to spend. It didn't commit them to rewriting inventory.
+The investment didn't commit them to rewriting inventory.
 
 ## Find out what has been learned
 
-Maya asked Leo to try a variation they hadn't rehearsed together. Two different reservations of the same product had been approved for return. Both requests should increase available stock, once for each reservation.
+To try the new setup, Maya asked Leo to consider two different reservations of the same product, both approved for return. Each should increase available stock once.
 
 Leo initially proposed preventing a second return for the same product. He tried his rule against the new case and found that it rejected a legitimate return. He revised it to distinguish the reservations and explained why the rule was different.
 
-Maya was pleased to see him recognize the problem without being given the answer. She was equally pleased when he found an assumption in the setup that she had missed. The two reservations had been created using a helper that silently placed them under the same order. They checked that the behavior didn't depend on that accident of the test data.
+Leo also found an assumption Maya had missed: the helper had silently placed both reservations under the same order. They checked legitimate returns from different orders as well as from the same order, rather than letting the setup choose which situation they understood.
 
-For a useful learning exercise, changing the names of the variables is rarely enough. Change a condition that makes a familiar explanation insufficient. Ask for a prediction and the reason behind it. Then see whether the person can design a check that would reveal a wrong answer.
+To check whether understanding transfers, change a condition that makes a familiar explanation insufficient. Ask for a prediction and its reason, then see whether the learner can design a check that would reveal a wrong answer.
 
 An agent can prepare variations, challenge an explanation and help set up experiments. It doesn't learn on your behalf. Make sure you can still investigate with the ordinary tools your team depends on when the agent is unavailable. Reading code, programming, debugging and understanding data remain useful skills.
 
