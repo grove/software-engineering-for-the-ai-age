@@ -175,4 +175,4 @@ You may discover that the existing check is perfectly useful. If it isn't, you'v
 
 [Previous chapter](02-the-code-you-didnt-write.md) · [Learning path](../learning-path.md) · [Home](../README.md)
 
-Next: Chapter 4, *The feature we didn't build* (planned).
+Next: [Chapter 4 — The feature we didn't build](04-the-feature-we-didnt-build.md).
