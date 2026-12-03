@@ -130,4 +130,4 @@ The next time you reproduce a difficult bug, consider keeping the smallest usefu
 
 [Previous chapter](05-why-deleting-code-can-be-progress.md) · [Learning path](../learning-path.md) · [Home](../README.md)
 
-Next: Chapter 7, *Everyone is busy. Why is nothing moving?* (planned).
+Next: [Chapter 7 — Everyone is busy. Why is nothing moving?](07-everyone-is-busy.md).
