@@ -88,7 +88,7 @@ Before asking for another implementation, Maya wrote down the expected results:
 | The provider charges once, but the reply is lost. | No extra charge for that payment; the shop can resolve the uncertain result. |
 | The customer makes a separate, legitimate payment. | It is not blocked by the earlier payment. |
 
-Her team could turn those expectations into checks and see whether they rejected the original buggy behavior as well as the proposed removal of retries. Chapter 3 will explore how to make checks convincing.
+Her team could turn those expectations into checks. The lost-request case should fail with the agent's patch; the lost-reply case should fail with the original buggy behavior if the provider charges for each request. A good check should be able to tell a correct result from an incorrect one.
 
 Maya kept the new cases with her pull request. They gave her reviewer something rather more useful than the words "all tests pass."
 
@@ -121,17 +121,11 @@ Find out what identifies a shipment and whether the business permits split shipm
 
 ## Try it at work
 
-On your next ticket, find the sentence that describes what the user needs and the sentence that describes how to change the software. They may be the same sentence. If the proposed change is clear but the desired behavior isn't, ask your teammate one specific question before writing or delegating the code.
+On your next ticket, look for what the user needs and how the ticket proposes to change the software. The two may be mixed together, or one may be missing altogether. If the proposed change is clear but the desired behavior isn't, ask your teammate one specific question before writing or delegating the code.
 
 Sometimes the answer will confirm the original plan. Sometimes, as Maya found, it will change it.
 
 **The ticket is not necessarily the problem.**
-
-## Down the rabbit hole
-
-- [What would we organize engineering around?](https://grove.github.io/reimagining-software-engineering/essays/what-would-we-organize-engineering-around.html) — When a feature is just one of several possible answers.
-- [How Self-Steering Software Engineering Works](https://github.com/grove/self-steering-software-engineering/blob/main/how-it-works.md) — How agents can reconsider a technical approach and prove a better one.
-- [How Adaptive Value Creation Works](https://github.com/grove/adaptive-value-creation/blob/main/how-it-works.md) — How discovery, engineering and other disciplines connect a problem to an observed outcome.
 
 [Back to the learning path](../learning-path.md) · [Home](../README.md)
 
