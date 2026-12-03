@@ -14,9 +14,7 @@ Product and the people responsible for stock agreed to try something smaller: le
 
 ## Finding the edge of what you know
 
-Maya had learned in Chapter 2 that a stock display could be out of date. They needed to change the actual inventory record, not the cached count shown on a product page.
-
-A repeated confirmation mustn't make the same unit available twice. Chapter 1's payment cases gave Maya a reason to ask about retries; they didn't tell her how the inventory service worked.
+The actual inventory record mattered here, not the stock count cached on the product page. And a repeated confirmation mustn't make the same unit available twice. Maya had learned to ask about retries while investigating payments; she still needed to understand inventory on its own terms.
 
 In their first experiment, one reservation held one coffee grinder, with zero other grinders available. Staff had confirmed its physical return in sellable condition, and the inventory service had recorded that approval against the reservation.
 
@@ -54,7 +52,7 @@ Maya recognized the danger, but didn't know enough about the inventory service's
 
 An agent could suggest a fix in seconds. Maya wanted to understand why it would work.
 
-She and Leo spent a little time with a local database, synthetic inventory records and two small programs they could stop at particular steps. Maya wrote the first experiment herself. Leo predicted the results and tried a different sequence of operations. They checked the database documentation and discussed the results with Jon.
+Maya wrote a small experiment herself against a local database with synthetic records. Leo asked the agent to prepare a second program that could be stopped between operations. They predicted the results, compared them with the actual traces, checked the database documentation and discussed what they'd found with Jon.
 
 A database *transaction* can group changes so that either all take effect or none do. That alone doesn't ensure two concurrent requests can't both decide to apply a return. The decision about which request may change the count needs protection too.
 
@@ -70,19 +68,13 @@ There isn't time to do that on every ticket. During an urgent incident it may be
 
 ## What should we leave behind?
 
-Before trying one stock update, they'd had to construct an order, reserve stock and record an approved return in the test environment.
+Before trying one stock update, they'd had to construct an order, reserve stock and record an approved return. Maya watched Leo try the setup again. He understood the expected result, but needed help creating a reservation.
 
-Maya asked an agent to find recent changes where engineers had struggled to construct inventory test states. One apparent example turned out to be about an unclear cancellation rule. Easier test setup wouldn't have answered that question.
+She asked an agent to trace recent changes with similar difficulties. One turned out to be about an unclear cancellation rule; easier test setup wouldn't have helped. Others involved setting up stock in the same awkward way.
 
-Maya watched Leo prepare another inventory test. He understood the expected result, but needed help creating a reservation. That supported a narrower idea: make the relevant test states easier to construct.
+Maya remembered Priya's request: let customers cancel one item in a prepaid pickup order and keep the rest. The team had set it aside because checking what happened to the separate reservations and payment adjustments was too difficult. Now they had a reason to make those inventory situations easier to construct.
 
-The team had postponed investigating partial cancellations of multi-item orders because it was difficult to check what happened to the remaining reservations. Easier setup might make that investigation affordable, without lowering the standard of evidence.
-
-Product had deferred one of the pickup proposals from Chapter 7. The team agreed to spend some of the available engineering time on an experiment, rather than commission another feature or build a general simulator.
-
-They allowed half a day to make a few reviewed inventory situations easy to construct and check. Leo would try the result on the next relevant change. They'd compare setup effort, help needed and the quality of the checks, including build and upkeep time. If it hid important details or didn't address the difficulty, they'd revise or remove it. They agreed to revisit the experiment in a month, even if no suitable ticket appeared.
-
-The investment didn't commit them to rewriting inventory.
+They budgeted half a day for a small, readable test helper, not a general simulator. Leo would try it on a different task. They'd compare setup effort, help needed and the quality of the checks, including build and upkeep costs. They would revisit the helper in a month and revise or remove it if it wasn't helping.
 
 ## Find out what has been learned
 
@@ -96,13 +88,19 @@ To check whether understanding transfers, change a condition that makes a famili
 
 An agent can prepare variations, challenge an explanation and help set up experiments. It doesn't learn on your behalf. Make sure you can still investigate with the ordinary tools your team depends on when the agent is unavailable. Reading code, programming, debugging and understanding data remain useful skills.
 
-## The next ticket
+## Something worth trying again
 
-At the end of the week, Maya and Leo submitted the return change for review. The team had not yet decided whether its new test setup would justify revisiting the larger inventory project. They had a better way to find out.
+After the return change was submitted for review, they reopened Priya's request. She brought a typical case: a customer had prepaid for two grinders, but needed only one. The shop's usual cancellation process meant cancelling both and risking the loss of the grinder the customer still wanted.
 
-Maya thought about how she would have approached the same ticket a year earlier. She probably would have asked an agent to find the expiry job, then added an inventory update and some tests.
+For a synthetic order of two $50 items with no discounts or other charges, product and finance agreed on the expected result: one reservation stays in place, the other can be released when the item is confirmed available, and the customer is owed a single $50 refund. They would need to settle more complicated pricing rules separately.
 
-Now she knew to look at the collection shelf, not just the repository. She could follow a surprising result into a database, and recognize when she needed help. There were still plenty of things she couldn't do. She was getting better at finding out what they were.
+Leo used the new helper to construct the two reservations. Maya adapted the payment rehearsal from Chapter 6 to explore an interrupted refund, after checking what the provider promised about refund identities and retries. The agent connected the two test setups and helped prepare two candidate workflows. The team could reject a design that released both reservations and one that repeated the refund in the same interrupted history. Finance could inspect the resulting payment events with the reporting expectations retained from Chapter 5.
+
+They hadn't established that either workflow was ready for production. In particular, the separate inventory and payment systems couldn't be treated as one transaction. But the earlier investigation had stalled before they could even compare the alternatives. Now they had a concrete, reviewable case on which to base a decision about the next step. Product and operations agreed to investigate a narrow staff-assisted cancellation flow, with explicit recovery checks, before considering automation.
+
+A year earlier, a request for partial cancellation would have meant an alarming tour of half-understood code. The shop still had difficult problems. It also had simpler parts, better evidence, and people who knew how to turn that evidence into the next investigation. They could take on a question that once seemed too expensive to answer.
+
+Maya thought about how she would have approached the return ticket a year earlier. She probably would have asked an agent to find the expiry job, then added an inventory update and some tests. Now she knew to look at the collection shelf, not just the repository. She could follow a surprising result into a database and recognize when she needed help. There were still plenty of things she couldn't do.
 
 On Monday Leo sent her a link to another ticket.
 
