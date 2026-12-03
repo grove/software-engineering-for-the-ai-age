@@ -6,7 +6,11 @@ Your coding agent has fixed a bug. All the tests pass. There is just one problem
 
 How would you find out before merging? What would you ask the agent to do differently? And what could you learn from the experience that would help on your next ticket?
 
-Follow Maya through her first year on a product team. She encounters misleading tests, code she can't explain, features nobody needs and discoveries that make future work easier. Some of her best decisions involve writing less code.
+When writing code becomes easier, something more interesting than faster delivery becomes possible. You can afford to investigate alternatives, practice on failures you haven't encountered yet, and turn what you learn into ways of making future work easier.
+
+Follow Maya through her first year on a small product team. A payment bug, a misleading test and a surprisingly difficult deletion teach her to exercise engineering judgment. What she and her colleagues learn gradually changes the software, the work their team can take on, and what the shop can offer its customers. By the end of the year, a problem they'd once set aside is worth investigating again.
+
+This is a book about becoming more capable through your work, not about getting an agent to write more code.
 
 This illustrated book is for early-career engineers and anyone learning to work with AI coding agents. You don't need an AI subscription, a particular programming language or any background reading. Some familiarity with functions, tests and Git will help. We'll explain unfamiliar concepts as we meet them.
 
@@ -17,9 +21,9 @@ This illustrated book is for early-career engineers and anyone learning to work 
 - **[Chapter 3 — Who checks the checker?](chapters/03-who-checks-the-checker.md)**: Maya deliberately breaks a delivery-price calculation. The tests congratulate her.
 - **[Chapter 4 — The feature we didn't build](chapters/04-the-feature-we-didnt-build.md)**: A new pickup-reminder service works perfectly in a test environment. Maya discovers that the shop may not need it.
 - **[Chapter 5 — Why deleting code can be progress](chapters/05-why-deleting-code-can-be-progress.md)**: An old export appears unused. Maya discovers a monthly obligation that isn't visible in the request logs.
-- **[Chapter 6 — The bug that kept paying us back](chapters/06-the-bug-that-kept-paying-us-back.md)**: Two saved payment histories help Maya build a way to evaluate recovery checks after a checkout interruption.
+- **[Chapter 6 — The bug that kept paying us back](chapters/06-the-bug-that-kept-paying-us-back.md)**: Two saved payment histories help the shop investigate uncertain payments in a way that wasn't practical before.
 - **[Chapter 7 — Everyone is busy. Why is nothing moving?](chapters/07-everyone-is-busy.md)**: Faster implementation leaves a growing review queue and several pickup improvements competing for the same evidence.
-- **[Chapter 8 — The engineer you are becoming](chapters/08-the-engineer-you-are-becoming.md)**: A new inventory problem helps Maya decide what to delegate, what to learn herself and what to leave for the next engineer.
+- **[Chapter 8 — The engineer you are becoming](chapters/08-the-engineer-you-are-becoming.md)**: A new inventory problem brings earlier discoveries together and opens up a possibility the shop had set aside.
 - **[The learning path](learning-path.md)**: See how the chapters build on each other.
 
 All eight chapters are available. The book is ready for reader feedback; its teaching approach has not yet been evaluated with early-career engineers.

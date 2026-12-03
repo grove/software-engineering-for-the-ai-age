@@ -105,7 +105,7 @@ Before accepting the new implementation, Maya made two temporary changes in a se
 
 That first experiment was the one that had made Jon laugh. The original circular test passed, even though everyone would get free delivery. With the independently worked examples, the cases below $50 failed. When Maya tried always charging for delivery instead, the cases at and above $50 failed.
 
-She also tried changing the comparison from `>=` to `>`. The case where the discounted total was exactly $50 failed.
+She asked the agent for another plausible fault that the checks might miss. It suggested changing `>=` to `>`. Maya worked out which example ought to fail before letting it try the change: the discounted total of exactly $50. The check failed for the predicted reason.
 
 There is a name for this technique: *mutation testing*. You introduce a small, deliberate fault and see whether the tests catch it. Tools can generate many such changes, but you can learn a lot from a few carefully chosen ones.
 
@@ -129,7 +129,7 @@ How much evidence you need depends on what happens if you are wrong. A change to
 
 Maya's little table could not establish whether the new policy was a good business decision, either. That would require observing actual outcomes after an appropriate release, not writing another arithmetic test.
 
-Before she finished the review, Maya added a note explaining why the exact-$50 case was in the suite. The tests would be easier for the next engineer to interpret if they knew which promise the shop was trying to keep.
+Before finishing the review, Maya put the little policy table next to the tests. It was a common point of reference for engineering and product, rather than a claim hidden in the current implementation. When somebody proposed another delivery policy, an agent could produce a candidate in a local checkout and compare it with the reviewed examples before anyone committed to the change. They would still have to agree which expectations the new policy ought to change.
 
 ## Try a different situation
 

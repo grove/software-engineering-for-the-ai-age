@@ -6,9 +6,9 @@ The first email arrived at 14:00.
 
 Maya had arranged for the shop's test system to send her a reminder for an order she had never collected. It looked good. Her coding agent had created a small service that checked pickup deadlines, scheduled reminder emails and retried failed deliveries. The tests passed.
 
-Then she opened the deployment files to work out how the service would run in production. The shop already had a reminder worker for unpaid orders. The new one looked remarkably similar.
+Before preparing the pull request, Maya asked the agent to examine the deployment changes as well as the code. It came back with an unexpected suggestion. The shop already had a reminder worker for unpaid orders. The new one looked remarkably similar.
 
-She searched for the function that retried emails and found two versions of it: the existing one and the one her agent had just written.
+Maya followed the file references in its report. Sure enough, there were two versions of the function that retried emails: the existing one and the one her agent had just written.
 
 The shop hadn't acquired a new way of sending an email. It seemed to have acquired a second copy of one.
 
@@ -20,7 +20,7 @@ Product wanted a reminder scheduled 24 hours before an order's collection deadli
 
 Product hadn't asked for a new service. That was a technical decision Maya and her agent had made.
 
-She had already spent part of the morning preparing the change. Throwing it away felt wasteful, especially when there was nothing obviously wrong with it. Jon was less worried about the time she'd spent and more worried about the next change to the email system.
+She was tempted to finish the new worker anyway. It worked, and she was rather proud of it. Jon was more worried about the next change to the email system.
 
 "If the provider changes the way we handle failed deliveries," he asked, "which worker will we have to fix?"
 
@@ -28,7 +28,7 @@ She had already spent part of the morning preparing the change. Throwing it away
 
 It might still make sense to keep two workers. But it was a cost she hadn't considered.
 
-Maya remembered the payment fix in Chapter 1, where a closer look at the problem had changed the solution. This time she didn't need to reopen the product decision. She understood what the reminder should achieve. What she was reconsidering was how to achieve it.
+Unlike the payment ticket, this one had a clear goal. What Maya needed to reconsider was the technical plan.
 
 ## Find out what the shop already knows how to do
 
@@ -101,23 +101,17 @@ They chose the smaller addition. They kept the pickup and unpaid-order rules sep
 
 ## When should an agent question its assignment?
 
-Maya could have told her agent to reuse the existing worker from the beginning. But she hadn't known it was suitable then.
+The agent had noticed the overlap before Maya did, but only after writing the prototype. Looking through earlier reviews, Maya found two similar late discoveries. In each, a mechanism that could have been useful was buried in an unrelated-looking directory.
 
-Imagine that the agent had noticed the overlap first. What would you want it to do?
+They added a short map of existing mechanisms near the instructions agents read at startup. A reminder worker, a CSV writer and a few other useful pieces of the system now had links to their behavior checks and limitations. The instructions asked agents to look for relevant mechanisms and open changes before building new ones, not to consolidate everything that looked similar.
 
-A useful response might be:
+They tried two fresh sessions with the same model on the same isolated assignment: add a staff reminder about an outstanding return. With the old repository, the agent missed the existing worker. With the map, it found the worker early and checked whether the return reminder could fit. One comparison didn't settle the question, but it gave them a reason to try the map on real work and watch for misses or needless detours.
 
-> The new reminder passes its tests, but I found an existing worker that appears to support the same scheduling and delivery behavior. I suggest checking whether it can handle pickup reminders with a separate handler before we introduce a second worker.
+Agents could investigate alternatives within agreed boundaries, but not quietly change the pickup policy or weaken safeguards. And a straightforward task didn't need to turn into an architecture investigation. Reconsidering a plan has a cost, too.
 
-That is a rather better interruption than another perfectly tidy implementation of a mechanism the shop already has.
+Maya recorded why they'd chosen the existing worker and what the comparison couldn't establish. The map would need updating as the software changed. Instructions helped guide the agent; permissions and integration checks enforced the boundaries of its work.
 
-Maya could allow the agent to investigate a small alternative within the team's agreed technical boundaries. She couldn't allow it to quietly omit reminders, change the pickup policy or weaken safeguards to make the alternative easier to implement. Those decisions belonged to the people accountable for them.
-
-Nor would she want the agent to stop and propose a new architecture on every ticket. If a straightforward change fits the existing design and there is no reason to suspect a problem, carrying on may be the most economical choice. Reconsidering a plan has a cost, too.
-
-Maya recorded the reason for the switch in the pull request: what overlapped, which alternatives they considered and why the tests and operational constraints favored the existing worker. The team also noted that the first agent had missed the reminder mechanism. If similar misses kept happening, making the existing mechanism easier to discover could be worth investigating. There was no need to add a permanent rule for every surprise.
-
-The pickup reminder still shipped after review. The new service did not. If the team had measured progress by how much code it merged, Maya's morning would have looked rather disappointing.
+The pickup reminder shipped after review. The new service did not. On the next related task, the agent would have a much better place to start.
 
 ## Try a different situation
 

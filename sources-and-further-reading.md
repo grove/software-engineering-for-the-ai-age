@@ -10,6 +10,7 @@ The book draws on seven related publications. They are independent explorations 
 |---|---|
 | Why a requested feature may be only one of several ways to solve a problem | [What would we organize engineering around?](https://grove.github.io/reimagining-software-engineering/essays/what-would-we-organize-engineering-around.html) |
 | How writing code helps people develop understanding, and what might change when they delegate it | [Implementation and understanding](https://grove.github.io/software-that-improves-with-age/essays/implementation-and-understanding.html) |
+| How experience can make a mature codebase easier to understand and change rather than harder | [Software that improves with age](https://github.com/grove/software-that-improves-with-age/blob/main/essays/software-that-improves-with-age.md) |
 | What makes a check convincing | [Knowing what constitutes convincing evidence](https://grove.github.io/software-that-improves-with-age/essays/knowing-what-constitutes-convincing-evidence.html) |
 | How agents can reconsider a technical plan | [How Self-Steering Software Engineering Works](https://github.com/grove/self-steering-software-engineering/blob/main/how-it-works.md) |
 | Which useful practices to try on a real task | [Patterns of compounding engineering](https://grove.github.io/patterns-of-compounding-engineering/) |

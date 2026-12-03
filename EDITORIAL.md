@@ -4,6 +4,12 @@ Write for a colleague who knows a little programming and wants to become a good 
 
 This is a standalone book, not a reading guide to research publications. It is also technical nonfiction: fictional situations must teach real concepts accurately. The [contributor source map](SOURCE-MAP.md) identifies the deeper arguments that inform the book. Distill those arguments into a coherent learning experience without flattening important distinctions or promoting untested ideas as facts.
 
+## The ambition that connects the chapters
+
+The book should help a junior engineer become progressively better at creating value through software. Cheaper implementation may allow more exploration, more meaningful practice and investments in the conditions for future work. Show that opportunity as well as the risks. A narrative made entirely of agents' mistakes would miss half the argument.
+
+Show how an engineer's understanding can become evidence and simpler software; how that can help a team develop an ability it lacked; and how the ability can enable a better decision or outcome for someone using the software. These connections are opportunities to investigate, not guaranteed returns. Preserve the distinctions between a faster task, a recurring return, the development of a new capability and a valuable outcome. The whole book should reveal the relationship through consequences that carry across chapters, not an abstract framework or a concluding list.
+
 ## Teach the insight, not the framework
 
 A reader shouldn't need to know the names of our source publications, or leave the book, to understand an explanation. Teach through Maya's choices, their consequences and the reader's own reasoning. Use ordinary engineering terms where they help; do not present a collection of named methodologies or march through each source publication in turn.

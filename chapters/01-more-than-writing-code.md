@@ -18,7 +18,7 @@ Maya opened the shop's payment simulator. It was a local program that pretended 
 
 The shop sends a request to the provider and waits for a reply. If no reply comes within a certain time, it reports a *timeout*. The old code tried the request again. Engineers call this a *retry*.
 
-Maya asked the simulator to lose the first request. The provider never received it. With the agent's fix, the payment stopped there. No money had been collected.
+With the agent's help, Maya found the simulator's controls for dropping a message in either direction. She began by losing the first request. The provider never received it. With the agent's fix, the payment stopped there. No money had been collected.
 
 Then she tried a different failure. This time the provider received the request and recorded the charge. Only the reply was lost.
 
@@ -63,9 +63,7 @@ They agreed on a more useful statement:
 
 This kind of rule is called an *invariant*: a property you require to hold across the relevant situations. How you preserve it is an engineering decision, but you first need to know what the rule means.
 
-Maya changed the question she was asking the agent. Instead of asking it to remove retries, she asked it to find how the shop identified payments, what the provider guaranteed, and where the two timeout histories could be reproduced.
-
-That left room for a better solution.
+Maya changed the assignment. She asked the agent to trace payment identifiers and find where the provider's guarantees applied. It set up small experiments for the original code and the proposed fix, using the same two failure histories. She could reject both without spending the afternoon polishing either patch. The next possibility was to keep retries under conditions that made them safe.
 
 For example, some payment providers allow you to send a stable identifier with a payment request. Send the same identifier for another attempt at the same payment, under the provider's documented conditions, and it can recognize the repeated request instead of collecting the money again. Repeating an operation without repeating its intended effect is called *idempotency*.
 
@@ -96,9 +94,11 @@ In this story, the team eventually finds a suitable fix, verifies it with indepe
 
 It will take real observations to know whether the customer problem has improved. Fewer complaints alone would not establish that; there might simply have been fewer purchases. A tested implementation and a good outcome are different things.
 
-Maya also keeps the two timeout histories as a small reviewed example for future work. In later chapters, we'll find out what it can help the team do.
+Priya had another request. She often had to open the provider's records to find out whether a customer with a timed-out payment had actually paid. Could the shop check that for her? The team wasn't yet confident enough in its understanding of uncertain payments to take on the extra work.
 
-Her first patch had been quick. Asking why retries existed took longer. It was still a good use of a morning.
+Maya kept the two timeout histories as small reviewed examples with instructions for reproducing them. They had helped her fix today's bug. She wasn't sure what else they might be useful for.
+
+Her first patch had been quick. The morning's investigation had given the shop considerably more than a patch.
 
 ## Try a different ticket
 
