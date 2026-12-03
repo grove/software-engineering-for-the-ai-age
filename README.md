@@ -16,9 +16,10 @@ This illustrated book is for early-career engineers and anyone learning to work 
 - **[Chapter 2 — The code you didn't write](chapters/02-the-code-you-didnt-write.md)**: Two copies of the same shop disagree about the last coffee grinder in stock. Can you explain why?
 - **[Chapter 3 — Who checks the checker?](chapters/03-who-checks-the-checker.md)**: Maya deliberately breaks a delivery-price calculation. The tests congratulate her.
 - **[Chapter 4 — The feature we didn't build](chapters/04-the-feature-we-didnt-build.md)**: A new pickup-reminder service works perfectly in a test environment. Maya discovers that the shop may not need it.
+- **[Chapter 5 — Why deleting code can be progress](chapters/05-why-deleting-code-can-be-progress.md)**: An old export appears unused. Maya discovers a monthly obligation that isn't visible in the request logs.
 - **[The learning path](learning-path.md)**: See how the chapters build on each other.
 
-The first four chapters are available. The remaining four are planned.
+The first five chapters are available. The remaining three are planned.
 
 ## How to use this guide
 
