@@ -42,7 +42,7 @@ Now imagine the team replacing its date library. Engineers would need to underst
 
 None of that work would appear on the roadmap as "maintaining the old download." It would be spread across other tasks. An isolated, rarely touched script might not be worth investigating. This export kept turning up in changes the team was already making.
 
-Maya and Jon agreed to spend part of a day investigating what could be retired. If a replacement for the finance job turned out to require a large migration, they could remove the unused staff download and leave the rest alone.
+Maya and Jon agreed to spend part of a day investigating what could be retired. With the agent tracing the related code, they could investigate the old export without spending the whole budget collecting references by hand. If replacing the finance job turned out to require a large migration, they could remove the unused staff download and leave the rest alone.
 
 ## What needs to survive?
 
@@ -78,7 +78,7 @@ The total alone is insufficient evidence. An export must contain the individual 
 
 Maya and finance turned cases like these into expected rows. Remembering the delivery-fee tests in Chapter 3, she didn't simply copy the output of the old export. Comparing files could reveal differences; the agreed reporting rule would help decide which differences were defects.
 
-The agent tried a small replacement using the payment activity query and a CSV writer already used by the reporting system. It kept a finance-specific step to arrange the columns and deliver the file on schedule.
+The agent found a CSV writer in the repository's mechanism map and tried a small replacement using it and the payment activity query. It kept a finance-specific step to arrange the columns and deliver the file on schedule. Maya didn't have to reconstruct the old export's formatting machinery to compare the results.
 
 The team checked the boundary between months, refunds of earlier orders, failed attempts and a second run for the same reporting period. Finance ran its actual importer in a test environment using synthetic records. They also checked the supported historical periods and the time and resources needed to produce a monthly file.
 
@@ -102,9 +102,11 @@ Putting code back with Git is usually easier than putting deleted data back into
 
 The next month, the new file arrived and finance confirmed the import and reconciliation. The team reviewed the remaining uncertainties with the report owners. With their agreement, Maya removed the retired download, old export implementation, inactive schedule, obsolete configuration, alerts and the unused library. The finance behavior checks remained, now exercising the replacement. The removal record explained who had used the old job and why it was safe to retire it.
 
-A month later, another change to order details came along. This time the team only had one staff report to update.
+A month later, another change to order details came along. This time the team only had one staff report to update. When finance asked about adding an event identifier to another report, the agent found the reviewed examples of payment activity instead of starting from the old export's assumptions.
 
-The small finance-specific exporter remained. That was software worth maintaining. The next engineer had one less report to understand and change; the next agent had one less obsolete example to copy.
+The shop now had a simpler reporting system and better evidence of what its reports meant. Deleting the old export without preserving that evidence would have lost something valuable. Keeping all the old code would have obscured it.
+
+A system that has been in use for years ought to know things a new one doesn't: which obligations matter, what has gone wrong and how to check its behavior. That experience can make it easier to change, provided the team keeps what it has learned rather than everything it has written.
 
 ## Try a different situation
 
