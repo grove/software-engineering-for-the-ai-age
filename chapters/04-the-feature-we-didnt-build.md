@@ -93,15 +93,15 @@ A local experiment can't establish how a real email provider handles lost replie
 
 In this fictional case, the existing worker supported those requirements without a significant change to its delivery machinery. The separate prototype could work too, but the team would have to deploy, monitor and maintain another worker.
 
-They chose the smaller addition, leaving the login messages alone. The agent had also offered to make a general-purpose reminder language, with conditions configurable for future kinds of messages. Maya declined. Another small handler was cheap enough to write when needed; a new language would give them another thing to understand and test. She wanted the scheduling and retry machinery to have one meaning, not every rule to share an implementation.
+They chose the smaller addition, leaving the login messages alone. The agent had also offered to make a general-purpose reminder language, with conditions configurable for future kinds of messages. Maya declined. Another small handler was cheap enough to write when needed; a new language would give them another thing to understand and test. She wanted consistent scheduling and retry behavior, not a single implementation of every business rule.
 
 ## A boundary for the next change
 
 Priya read the test email. "Can we make the collection instructions clearer without changing all that?"
 
-Maya and Jon kept the eligibility rule and delivery in reviewed code. They made the wording a plain template: text with a few allowed placeholders, such as the collection location. The trusted renderer inserted values from the order and appended the actual deadline in a fixed field. It did not execute code in the template. A changed template could neither schedule a job nor look up another customer's order.
+Maya and Jon kept the eligibility rule and delivery in reviewed code. They made the wording a plain template: text with a few allowed placeholders, such as the collection location. The existing renderer inserted escaped text values from the order and appended the actual deadline in a fixed field. It did not execute code in the template. A changed template could neither schedule a job nor look up another customer's order.
 
-The team gave the agent a template-only task. The integration gate refused changes outside the allowed file for that route, and the agent had no live sending credentials. Attempts to add an unsupported placeholder were rejected by the renderer. They still checked sample emails, including misleading wording and missing directions: a bounded mistake can still inconvenience people.
+The team gave the agent a template-only task. The integration gate refused changes outside the allowed file for that route, and the agent had no live sending credentials. An integration check rejected unsupported placeholders before release. They still checked sample emails, including misleading wording and missing directions: a bounded mistake can still inconvenience people.
 
 This was more useful than asking the agent to promise not to touch the scheduler. The software and the working environment helped enforce the distinction. If a later request genuinely needed different timing, it would go through the broader review route.
 
