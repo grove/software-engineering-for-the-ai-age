@@ -6,7 +6,7 @@ Maya was ready to tell her about the changes in progress. An agent had prepared 
 
 All three were attempts to solve the same problem: too many orders were going uncollected.
 
-The reminder from Chapter 4 had been released, but nobody had established how much it helped. Priya still heard from customers who couldn't get to the collection point in time.
+The original reminder had shipped, but nobody had established how much it helped. Priya still heard from customers who couldn't get to the collection point in time.
 
 Maya closed the list of pull requests. It was an answer to a different question.
 
@@ -59,13 +59,13 @@ Imagine a customer in the earlier-reminder group who gets an extra day to collec
 
 Not much on the strength of that one observation. A comparison between groups could still be informative if the changes were assigned and analyzed together appropriately. But the team had designed no such comparison. Extending deadlines also changed the meaning of the outcome they were trying to measure.
 
-The analyst explained the conflict to the people making the product decisions. They considered using separate populations, designing a joint experiment or waiting. With the shop's small volume of eligible orders, a joint experiment would have been harder to interpret within their available budget. They chose to try the reminder first, keeping the other proposals unexposed until enrollment and the outcome window were complete. The product owners recorded the decision and notified the engineers and agents working on the affected changes.
+The analyst and product owners considered using separate populations, designing a joint experiment or waiting. With few eligible orders, they chose to finish the reminder trial, including its full observation window, before exposing customers to the other changes. They recorded the decision and told the engineers and agents working on those changes.
 
 Waiting had a cost. The later improvements might be valuable. If a serious defect in pickup instructions emerged, the responsible people could still fix it and record how the change affected the trial.
 
 Meanwhile, Priya and Maya watched a few people trying to collect orders. One customer went to the wrong entrance because the email named the building but not the collection counter. The agent helped Maya prepare a few alternative messages using the actual directions. They could ask customers to interpret the messages without exposing another live trial. Other engineers could address unrelated work.
 
-The trial had several clocks. A spike in failed email deliveries might require operations to halt exposure within minutes. Whether an uncollected order missed its deadline wouldn't be known until the deadline passed. Deploying a day sooner might start the trial a day sooner; it wouldn't shorten the observation window or conjure more customers.
+The trial had several clocks. Failed email deliveries might require action within minutes; uncollected orders couldn't be counted as overdue until their deadlines passed. Deploying sooner wouldn't shorten that observation window or conjure more customers.
 
 ## Does every decision need a specialist?
 
@@ -81,17 +81,17 @@ The analyst compared it against her own calculations on reviewed examples, inclu
 
 For another eligible experiment the product manager ran the report while the analyst independently checked it. She could explain the comparison and knew when to ask for help. They agreed she could use it without requesting a fresh analysis for that defined class of experiments. Novel designs and questionable data still went to the analyst.
 
-The team had found a possible way to remove a recurring handoff. They would track which requests it served, which still required help, the time to a decision and the total effort of running and maintaining the report. Chapter 6's lesson about counting the full cost applied here, too.
+They would track which requests the report served, which still required help, the time to a decision and its total operating and maintenance cost. They wanted to remove unnecessary waits, not quietly transfer work to product.
 
 ## A decision is part of the work
 
 The reminder trial finished without a clear answer. The observed difference in collections was too uncertain to settle whether earlier reminders were worthwhile. The product manager kept the usual timing and recorded the reason. The team didn't have to finish the deadline-extension feature merely because it had started.
 
-They tried the clearer instructions next, using the same reviewed measurement arrangements and stable assignment, with the earlier trial finished. The product manager could retrieve the eligible comparison herself when the observation window ended. In the story, the result supported keeping the new instructions under their agreed criteria, with no observed breach of the guardrails. It didn't tell them why every order went uncollected.
+They tried the clearer instructions next. The analyst confirmed that the new trial fit the report's supported design. When the observation window ended, the product manager could retrieve the comparison herself. More eligible orders had been collected on time in the new-instructions group. In this fictional trial the difference and its uncertainty met their agreed decision criteria, without an observed breach of the guardrails. They kept the new wording.
 
 One afternoon Maya saw a customer follow the new instructions straight to the counter. No detour to the service desk. It was the sort of small improvement that never appeared in a count of merged pull requests.
 
-Priya mentioned another difficulty: a customer sometimes wanted to cancel just one item in a prepaid order and collect the rest. The shop's ordinary cancellation flow was built around the whole order. The team had set that request aside months ago because it was difficult to verify partial refunds and reservations together. With the routine measurement work taking less specialist attention on supported trials, there was a little room to investigate a harder question. Maya made a note.
+Priya mentioned another difficulty: customers sometimes wanted to cancel one item in a prepaid order and collect the rest. The shop's ordinary cancellation flow was built around the whole order. An investigation into partial cancellations had been postponed months ago because it was hard to verify refunds and reservations together. With the reminder decisions settled, there was room to consider a different problem. Maya made a note.
 
 ## Try a different situation
 
