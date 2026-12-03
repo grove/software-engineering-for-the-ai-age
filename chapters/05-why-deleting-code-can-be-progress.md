@@ -1,12 +1,12 @@
 # Chapter 5 — Why deleting code can be progress
 
-The staff order report needed to show each order's collection deadline. Maya's agent had added the field there and to something called the legacy order export.
+The staff order report needed a collection deadline. Maya's agent had added it there and to something called the legacy order export.
 
 "Why are we changing that?" she asked Jon.
 
 He remembered replacing the old report, but not when anyone had last downloaded it. Maya looked through the previous few changes to order details. Each had involved editing both reports. One had included a fix for a date-formatting error that occurred only in the old one.
 
-The agent found no links to the old download page in the staff application. The shop's request logs showed no visits to its download endpoint for the past three months.
+The agent found no links to the old download page. The shop's request logs showed no visits to it for three months.
 
 Maya was rather pleased with herself. She asked the agent to prepare a pull request removing the legacy export. It removed the report, its scheduled job, its tests and a library that no other part of the shop appeared to use.
 
@@ -28,21 +28,17 @@ The package had two jobs: a list of orders for staff and a list of payment trans
 
 Maya had found one obsolete feature and nearly deleted two.
 
-A repository search can't tell you what a program in another department does with a delivered file. Three months of silence in a request log won't tell you about an annual job or an emergency recovery tool, either, especially if the log doesn't record that activity.
+A repository search can't tell you what another department does with a delivered file. Three quiet months won't reveal an annual job or an emergency recovery tool, either.
 
-Maya asked the agent for a different kind of help: map the export's entry points, configuration, scheduled jobs, storage destinations, tests and dependencies. For each one, she wanted the evidence that it was used or unused, and what the agent could not establish. No more deletions for now.
-
-She checked the job history using the team's approved access. The staff lead confirmed that the new report had replaced the download; finance explained the import and its recovery procedure. She also checked the known storage readers and whether the old export had any periodic or manual uses that the logs would miss. She now knew who could approve changes to each.
+Maya asked the agent to map the export's callers, configuration, scheduled jobs, file destinations and dependencies. No more deletions for now. Using approved access, she checked the job history, known storage readers and possible manual uses. The staff lead confirmed that the new report had replaced the download; finance explained the import and recovery procedure.
 
 ## Why keeping it was costing something
 
 The old staff report was hidden from the menu, not from the codebase. When Maya asked an agent to update an order detail, it found both reports and followed her perfectly reasonable instructions: don't break existing functionality.
 
-Now imagine the team replacing its date library. Engineers would need to understand how the old export used it, adjust the tests and check the output. If a security update were needed for the export library, someone would still have to assess it.
+A date-library change or a security update would still require someone to understand and check the obsolete code. That work wouldn't appear on the roadmap as "maintaining the old download." It would be scattered across other tasks. This wasn't an isolated script that nobody needed to touch.
 
-None of that work would appear on the roadmap as "maintaining the old download." It would be spread across other tasks. An isolated, rarely touched script might not be worth investigating. This export kept turning up in changes the team was already making.
-
-Maya and Jon agreed to spend part of a day investigating what could be retired. With the agent tracing the related code, they could investigate the old export without spending the whole budget collecting references by hand. If replacing the finance job turned out to require a large migration, they could remove the unused staff download and leave the rest alone.
+Maya and Jon allowed part of a day to investigate, with the agent collecting references. If the finance job was expensive to replace, they could retire the staff download and leave the rest alone.
 
 ## What needs to survive?
 
@@ -52,7 +48,7 @@ A customer had paid in May and received a refund in June. The staff report showe
 
 Priya showed Maya a separate query used by the shop's payment-support screen. It returned individual confirmed payment and refund events, with their dates. Finance needed that history, not a more attractively formatted list of current orders.
 
-Maya checked the import specification with finance. Their rule was to report each confirmed charge or refund once, in the month the event occurred (using UTC), including refunds of earlier orders. Refunds had negative amounts. The importer required specific columns, including a unique payment-event identifier.
+Finance confirmed the import contract: report each confirmed charge or refund once, in the month it occurred (using UTC), including refunds of earlier orders. Refunds had negative amounts. The columns included a unique payment-event identifier.
 
 Consider these invented payment records. To keep the arithmetic simple, all amounts are whole dollars.
 
@@ -78,11 +74,11 @@ The total alone is insufficient evidence. An export must contain the individual 
 
 Maya and finance turned cases like these into expected rows. Remembering the delivery-fee tests in Chapter 3, she didn't simply copy the output of the old export. Comparing files could reveal differences; the agreed reporting rule would help decide which differences were defects.
 
-The agent found a CSV writer in the repository's mechanism map and tried a small replacement using it and the payment activity query. It kept a finance-specific step to arrange the columns and deliver the file on schedule. Maya didn't have to reconstruct the old export's formatting machinery to compare the results.
+The agent found a CSV writer in the repository map. Maya asked it to try a small finance-specific exporter using that writer and the payment activity query, instead of adapting the old export library again. Years ago, writing another exporter might have been the expensive option. Now they could compare one without committing to it. The difficult part was establishing which promises the file had to keep.
 
 The team checked the boundary between months, refunds of earlier orders, failed attempts and a second run for the same reporting period. Finance ran its actual importer in a test environment using synthetic records. They also checked the supported historical periods and the time and resources needed to produce a monthly file.
 
-The existing query and writer proved suitable in those checks. They could replace the old way of gathering payment events and its special library. They still needed to produce the finance file.
+The checks supported the small replacement. No generic export framework was needed. If finance later required a different file format, the team could compare another implementation against the import contract, rather than add options to a library just in case. Replacing the code was plausible; changing the file's meaning or the history already imported would be a different decision.
 
 ## Turn it off before throwing it away
 
@@ -92,15 +88,11 @@ She proposed a short transition with the finance owner. The team first disabled 
 
 Running both jobs against the live destination could cause duplicate imports. They kept comparison files away from the live importer and arranged for only one job to publish at a time.
 
-Maya wrote the removal conditions in the tracking issue:
-
-- Wait for the next complete monthly delivery and confirmation that finance imported and reconciled it successfully.
-- If a file is missing or rejected, stop publication, establish what finance has already imported, and coordinate recovery using the rehearsed old job if appropriate. Re-running an export must not silently count the same transaction twice.
-- Keep historical exports and payment records untouched. Their retention rules are a separate decision.
+Maya recorded the removal conditions: wait for the next complete month-end and confirmation that finance imported and reconciled it. If a file was missing or rejected, stop publication and establish what finance had already imported before recovering together. Re-running the old job must not count transactions twice. Historical exports and payment records would remain untouched under their own retention rules.
 
 Putting code back with Git is usually easier than putting deleted data back into a running system. Even an old job that can be re-enabled may stop working if its data format changes. A recovery plan needs to account for the state of the system at the time it might be needed.
 
-The next month, the new file arrived and finance confirmed the import and reconciliation. The team reviewed the remaining uncertainties with the report owners. With their agreement, Maya removed the retired download, old export implementation, inactive schedule, obsolete configuration, alerts and the unused library. The finance behavior checks remained, now exercising the replacement. The removal record explained who had used the old job and why it was safe to retire it.
+The next month, finance confirmed the import and reconciliation. With the report owners' agreement, Maya removed the retired code, schedule, configuration, alerts and unused library. The finance checks now exercised the replacement. The removal record explained why the old job could go.
 
 A month later, another change to order details came along. This time the team only had one staff report to update. When finance asked about adding an event identifier to another report, the agent found the reviewed examples of payment activity instead of starting from the old export's assumptions.
 
