@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="752" viewBox="0 0 720 752" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to deliver the pickup reminder</title>
+  <desc id="desc">Panel A shows separate unpaid-order and pickup workers, each with its own scheduling and email retry machinery. Panel B has one reminder worker and distinct rule handlers for the two reminder types. Panel C keeps the workers separate and shares only the email delivery helper. The choice depends on obligations, failure isolation, maintenance cost and evidence.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#59665f"/></marker></defs>
+  <style>
+    text {font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#26332f;text-anchor:middle}
+    .title {font-size:25px;font-weight:700}
+    .heading {font-size:22px;font-weight:650}
+    .label {font-size:20px;font-weight:650}
+    .small {font-size:18px;fill:#4b5c55}
+    .flow {stroke:#59665f;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    .panel {fill:#fffdf9;stroke:#d5d9cf}
+    .rule {fill:#f5f3ed;stroke:#c4c9c2}
+    .worker {fill:#e6eee9;stroke:#a9bdb0}
+    .duplicate {fill:#f6e7df;stroke:#d3ab98}
+  </style>
+  <rect x="1" y="1" width="718" height="750" rx="16" fill="#f5f3ed" stroke="#d5d9cf" stroke-width="2"/>
+  <text x="360" y="38" class="title">Three ways to deliver the reminder</text>
+  <text x="360" y="66" class="small">The same desired behavior, different machinery</text>
+  <rect x="22" y="84" width="676" height="196" rx="10" class="panel"/>
+  <text x="360" y="113" class="heading">A. Two separate workers</text>
+  <rect x="45" y="129" width="303" height="43" rx="7" class="rule"/>
+  <rect x="372" y="129" width="303" height="43" rx="7" class="rule"/>
+  <text x="196" y="157" class="label">Unpaid-order rules</text>
+  <text x="523" y="157" class="label">Pickup rules</text>
+  <path d="M196 174 V184 M523 174 V184" class="flow"/>
+  <rect x="45" y="188" width="303" height="53" rx="7" class="duplicate"/>
+  <rect x="372" y="188" width="303" height="53" rx="7" class="duplicate"/>
+  <text x="196" y="209" class="label">Existing worker</text>
+  <text x="196" y="230" class="small">Schedule · email · retry</text>
+  <text x="523" y="209" class="label">New worker</text>
+  <text x="523" y="230" class="small">Schedule · email · retry</text>
+  <text x="360" y="265" class="small">Independent operation; duplicated machinery</text>
+  <rect x="22" y="292" width="676" height="196" rx="10" class="panel"/>
+  <text x="360" y="321" class="heading">B. One worker, separate rules</text>
+  <rect x="45" y="337" width="303" height="43" rx="7" class="rule"/>
+  <rect x="372" y="337" width="303" height="43" rx="7" class="rule"/>
+  <text x="196" y="365" class="label">Unpaid-order handler</text>
+  <text x="523" y="365" class="label">Pickup handler</text>
+  <path d="M196 382 V395 H360 V406 M523 382 V395 H360" class="flow"/>
+  <rect x="111" y="410" width="498" height="44" rx="7" class="worker"/>
+  <text x="360" y="438" class="label">Existing reminder worker</text>
+  <text x="360" y="474" class="small">Shared scheduling and delivery; distinct policies</text>
+  <rect x="22" y="500" width="676" height="228" rx="10" class="panel"/>
+  <text x="360" y="529" class="heading">C. Separate workers, shared helper</text>
+  <rect x="45" y="546" width="303" height="66" rx="7" class="rule"/>
+  <rect x="372" y="546" width="303" height="66" rx="7" class="rule"/>
+  <text x="196" y="571" class="label">Unpaid-order worker</text>
+  <text x="196" y="595" class="small">Own rules and scheduling</text>
+  <text x="523" y="571" class="label">Pickup worker</text>
+  <text x="523" y="595" class="small">Own rules and scheduling</text>
+  <path d="M196 614 V628 H360 V639 M523 614 V628 H360" class="flow"/>
+  <rect x="111" y="643" width="498" height="44" rx="7" class="worker"/>
+  <text x="360" y="671" class="label">Shared email delivery helper</text>
+  <text x="360" y="711" class="small">Independent workers; reuse only what fits</text>
+</svg>
