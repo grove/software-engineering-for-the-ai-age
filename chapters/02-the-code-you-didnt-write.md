@@ -150,4 +150,4 @@ If you discover a gap, spend a little time on it. You can ask the agent for help
 
 [Previous chapter](01-more-than-writing-code.md) · [Learning path](../learning-path.md) · [Home](../README.md)
 
-Next: Chapter 3, *Who checks the checker?* (planned).
+Next: [Chapter 3 — Who checks the checker?](03-who-checks-the-checker.md).

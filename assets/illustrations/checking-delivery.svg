@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="636" viewBox="0 0 720 636" role="img" aria-labelledby="title desc">
+  <title id="title">Where does the expected answer come from?</title>
+  <desc id="desc">For a 50-dollar merchandise subtotal and 10-dollar discount, the rule requires 5 dollars for delivery. Panel A: the actual and expected values both depend on an incorrect helper and are zero, so the test passes. Panel B: the expected value comes from the agreed policy and is 5; the actual value is zero, so the test fails.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#59665f"/></marker>
+  </defs>
+  <style>
+    text {font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#26332f;text-anchor:middle}
+    .title {font-size:25px;font-weight:700}
+    .heading {font-size:22px;font-weight:650}
+    .body {font-size:20px}
+    .small {font-size:17px;fill:#4b5c55}
+    .strong {font-size:21px;font-weight:650}
+    .flow {stroke:#59665f;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+    .rust {fill:#883f2d}
+    .green {fill:#265f4c}
+  </style>
+  <rect x="1" y="1" width="718" height="634" rx="16" fill="#f5f3ed" stroke="#d5d9cf" stroke-width="2"/>
+  <text x="360" y="35" class="title">Where does the expected answer come from?</text>
+  <text x="360" y="62" class="small">$50 merchandise − $10 discount = $40</text>
+  <rect x="22" y="82" width="676" height="248" rx="10" fill="#fffdf9" stroke="#d5d9cf"/>
+  <text x="360" y="111" class="heading">A. Both answers use the same mistake</text>
+  <rect x="180" y="126" width="360" height="52" rx="7" fill="#f6e7df"/>
+  <text x="360" y="148" class="strong rust">Incorrect helper</text>
+  <text x="360" y="169" class="small">Uses $50, ignores the discount</text>
+  <path d="M270 180 V192 H187 V204 M450 180 V192 H533 V204" class="flow"/>
+  <rect x="48" y="208" width="278" height="54" rx="7" fill="#f5f3ed" stroke="#d5d9cf"/>
+  <rect x="394" y="208" width="278" height="54" rx="7" fill="#f5f3ed" stroke="#d5d9cf"/>
+  <text x="187" y="241" class="strong">Actual fee: $0</text>
+  <text x="533" y="241" class="strong">Expected fee: $0</text>
+  <path d="M187 264 V275 H360 V283 M533 264 V275 H360" stroke="#59665f" stroke-width="2.2" fill="none"/>
+  <rect x="180" y="286" width="360" height="32" rx="6" fill="#e6eee9"/>
+  <text x="360" y="309" class="strong green">$0 = $0 · PASS (misleading)</text>
+  <rect x="22" y="342" width="676" height="272" rx="10" fill="#fffdf9" stroke="#d5d9cf"/>
+  <text x="360" y="373" class="heading">B. The expected answer uses the policy</text>
+  <rect x="48" y="389" width="278" height="64" rx="7" fill="#f6e7df"/>
+  <rect x="394" y="389" width="278" height="64" rx="7" fill="#e6eee9"/>
+  <text x="187" y="414" class="strong rust">Incorrect helper</text>
+  <text x="187" y="439" class="small">Ignores the discount</text>
+  <text x="533" y="414" class="strong green">Agreed policy</text>
+  <text x="533" y="439" class="small">$40 is below $50</text>
+  <path d="M187 455 V475 M533 455 V475" class="flow"/>
+  <rect x="48" y="479" width="278" height="52" rx="7" fill="#f5f3ed" stroke="#d5d9cf"/>
+  <rect x="394" y="479" width="278" height="52" rx="7" fill="#f5f3ed" stroke="#d5d9cf"/>
+  <text x="187" y="512" class="strong">Actual fee: $0</text>
+  <text x="533" y="512" class="strong">Expected fee: $5</text>
+  <path d="M187 533 V548 H360 V557 M533 533 V548 H360" stroke="#59665f" stroke-width="2.2" fill="none"/>
+  <rect x="180" y="560" width="360" height="38" rx="6" fill="#f6e7df"/>
+  <text x="360" y="585" class="strong rust">$0 ≠ $5 · FAIL (useful)</text>
+</svg>
