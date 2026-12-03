@@ -63,7 +63,7 @@ The agent hadn't had to invent what a lost reply looked like. The team had alrea
 
 ## Something the shop couldn't do before
 
-Before release, the team checked the real provider's lookup guarantees, identities, amounts and currencies, concurrent changes and restarts in the approved test environment. The tool used credentials that permitted lookups but not payment operations; only authorized support staff could use it.
+Before release, the team checked the provider's documented lookup guarantees, then exercised payment identity, amounts and currencies, concurrent changes and restarts in an approved integration environment. The tool used credentials that permitted lookups but not payment operations; only authorized support staff could use it.
 
 After the usual review, Priya tried it with a small group of uncertain payments, checking its answers against her existing procedure.
 
@@ -79,7 +79,7 @@ Jon used a rehearsed switch to pause the tool's lookups. Priya returned to the a
 
 "The page worked. The work didn't," Priya said.
 
-Afterward they added separate counts of successful matching lookups, successful lookups without a match, and unavailable lookups. They also tracked how long the oldest payment had remained unresolved. Those numbers answered questions the original dashboard couldn't. The agent extended the rehearsal to simulate a rejected read; the team inspected the emitted metrics and tried the pause procedure again. No card details or customer identifiers went into the metric labels.
+Afterward they added separate counts of successful matching lookups, successful lookups without a match, and unavailable lookups. They also tracked how long the oldest payment had remained unresolved. Those numbers answered questions the original dashboard couldn't. The agent extended the rehearsal to simulate a rejected read; the team inspected the emitted metrics and tried the pause procedure again. The metrics used only a few result categories, not card details or customer identifiers.
 
 The incident had taught them something their tests hadn't. The next operator would inherit a better way to see what was happening, as well as a tool for doing something about it.
 
