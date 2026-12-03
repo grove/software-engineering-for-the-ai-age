@@ -18,9 +18,10 @@ This illustrated book is for early-career engineers and anyone learning to work 
 - **[Chapter 4 — The feature we didn't build](chapters/04-the-feature-we-didnt-build.md)**: A new pickup-reminder service works perfectly in a test environment. Maya discovers that the shop may not need it.
 - **[Chapter 5 — Why deleting code can be progress](chapters/05-why-deleting-code-can-be-progress.md)**: An old export appears unused. Maya discovers a monthly obligation that isn't visible in the request logs.
 - **[Chapter 6 — The bug that kept paying us back](chapters/06-the-bug-that-kept-paying-us-back.md)**: Two saved payment histories help Maya build a way to evaluate recovery checks after a checkout interruption.
+- **[Chapter 7 — Everyone is busy. Why is nothing moving?](chapters/07-everyone-is-busy.md)**: Faster implementation leaves a growing review queue and several pickup improvements competing for the same evidence.
 - **[The learning path](learning-path.md)**: See how the chapters build on each other.
 
-The first six chapters are available. The remaining two are planned.
+The first seven chapters are available. Chapter 8 is planned.
 
 ## How to use this guide
 
