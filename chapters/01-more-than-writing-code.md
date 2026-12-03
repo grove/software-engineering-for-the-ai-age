@@ -129,4 +129,4 @@ Sometimes the answer will confirm the original plan. Sometimes, as Maya found, i
 
 [Back to the learning path](../learning-path.md) · [Home](../README.md)
 
-Next: Chapter 2, *The code you didn't write* (planned).
+Next: [Chapter 2 — The code you didn't write](02-the-code-you-didnt-write.md).

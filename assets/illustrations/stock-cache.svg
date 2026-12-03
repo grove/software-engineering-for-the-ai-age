@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="470" viewBox="0 0 720 470" role="img" aria-labelledby="title desc">
+  <title id="title">Two servers, two separate caches</title>
+  <desc id="desc">At second 0 server A fetched a stock count of one; its cached copy expires at second 60. Server B has no entry. At second 10 the shared inventory count becomes zero. At second 20 both servers receive a product-page request. The question is what each will display.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#36735e"/></marker></defs>
+  <style>
+    text {font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#26332f}
+    .heading {font-size:25px;font-weight:700}
+    .subtitle {font-size:19px;fill:#4b5c55}
+    .label {font-size:21px;font-weight:650}
+    .body {font-size:19px}
+    .small {font-size:17px;fill:#4b5c55}
+    .green {fill:#265f4c}
+    .rust {fill:#883f2d}
+  </style>
+  <rect x="1" y="1" width="718" height="468" rx="16" fill="#f5f3ed" stroke="#d5d9cf" stroke-width="2"/>
+  <text x="28" y="37" class="heading">Two servers, two separate caches</text>
+  <text x="28" y="64" class="subtitle">Just before the requests at second 20</text>
+  <rect x="110" y="92" width="500" height="82" rx="10" fill="#fffdf9" stroke="#b9c5bc" stroke-width="1.6"/>
+  <text x="360" y="120" class="label" text-anchor="middle">Shared inventory service</text>
+  <text x="360" y="150" class="body" text-anchor="middle"><tspan class="rust" font-weight="650">0 grinders</tspan><tspan> after the sale at second 10</tspan></text>
+  <path d="M156 248 V198 H270 V178" fill="none" stroke="#36735e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M564 248 V198 H450 V178" fill="none" stroke="#36735e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="360" y="229" class="small" text-anchor="middle">Each can read the same inventory</text>
+  <rect x="26" y="250" width="304" height="154" rx="10" fill="#fffdf9" stroke="#b9c5bc" stroke-width="1.6"/>
+  <rect x="390" y="250" width="304" height="154" rx="10" fill="#fffdf9" stroke="#b9c5bc" stroke-width="1.6"/>
+  <text x="178" y="279" class="label" text-anchor="middle">Shop server A</text>
+  <text x="542" y="279" class="label" text-anchor="middle">Shop server B</text>
+  <rect x="42" y="295" width="272" height="93" rx="8" fill="#e6eee9" stroke="#b9c5bc"/>
+  <text x="178" y="320" class="small" text-anchor="middle">Its own cache</text>
+  <text x="178" y="347" class="label green" text-anchor="middle">1 grinder</text>
+  <text x="178" y="373" class="small" text-anchor="middle">Fetched at 0 s · expires at 60 s</text>
+  <rect x="406" y="295" width="272" height="93" rx="8" fill="#f5f3ed" stroke="#c4c9c2" stroke-dasharray="5 4"/>
+  <text x="542" y="320" class="small" text-anchor="middle">Its own cache</text>
+  <text x="542" y="349" class="label" text-anchor="middle">Empty</text>
+  <text x="542" y="373" class="small" text-anchor="middle">Hasn't read this product yet</text>
+  <text x="360" y="438" class="body" font-weight="650" text-anchor="middle">What does each server display at second 20?</text>
+</svg>
