@@ -4,11 +4,9 @@ The first email arrived at 14:00.
 
 > Your order is waiting for collection. Please collect it by 14:00 tomorrow.
 
-Maya had arranged for the shop's test system to send her a reminder for an order she had never collected. It looked good. Her coding agent had created a small service that checked pickup deadlines, scheduled reminder emails and retried failed deliveries. The tests passed.
+Maya had arranged for the test shop to send a reminder for an order she had never collected. Her coding agent had created a service to check pickup deadlines, schedule emails and retry failed deliveries. It worked.
 
-Before preparing the pull request, Maya asked the agent to examine the deployment changes as well as the code. It came back with an unexpected suggestion. The shop already had a reminder worker for unpaid orders. The new one looked remarkably similar.
-
-Maya followed the file references in its report. Sure enough, there were two versions of the function that retried emails: the existing one and the one her agent had just written.
+Before preparing the pull request, Maya asked the agent to examine the deployment changes. It pointed out an existing reminder worker for unpaid orders. Following the file references, Maya found two versions of the function that retried emails.
 
 The shop hadn't acquired a new way of sending an email. It seemed to have acquired a second copy of one.
 
@@ -16,7 +14,7 @@ The shop hadn't acquired a new way of sending an email. It seemed to have acquir
 
 ## A good result from a questionable plan
 
-Product wanted a reminder scheduled 24 hours before an order's collection deadline. They agreed that a late-running job could still hand a reminder to the email system, provided the order was still ready for pickup and the deadline hadn't passed. If the deadline changed, the schedule should change too. The message would state the collection deadline rather than always promise 24 hours remained.
+Product wanted a reminder scheduled 24 hours before the collection deadline. A late job could still hand off a message if the order was ready and the deadline hadn't passed. A changed deadline meant a changed schedule. The email would state the actual deadline, not promise that 24 hours remained.
 
 Product hadn't asked for a new service. That was a technical decision Maya and her agent had made.
 
@@ -34,9 +32,7 @@ Unlike the payment ticket, this one had a clear goal. What Maya needed to recons
 
 Maya asked the agent to stop work on the new service and investigate the existing reminder worker. She gave it a specific question: could an order-pickup reminder use the existing scheduling, email delivery and retry mechanism without changing the rules for other reminders?
 
-The agent reported that the worker already accepted a time, a reminder type and an order reference. It could look up a handler for each reminder type. That handler decided whether the reminder was still appropriate; the worker dealt with running the job and delivering the message.
-
-A *handler* is simply the piece of code responsible for a particular request or event.
+The existing worker accepted a time, a reminder type and an order reference. For each type it had a *handler*: a piece of code that decided whether the reminder was appropriate. The worker ran the job and delivered the message.
 
 The old payment-reminder handler checked whether an order was still unpaid. That rule didn't belong in a pickup reminder. But neither kind of reminder needed to invent its own way to handle a temporarily unavailable email provider.
 
@@ -54,13 +50,13 @@ Jon pointed to the login codes sent to customers. They looked like emails, too, 
 
 The shop had deliberately kept login messages on a separate delivery path. Similar-looking code wasn't enough reason to combine the work.
 
-It helped Maya to ask what would happen when something failed. Two services that send emails can have very different obligations to their users. Two functions that look almost identical can change for different reasons.
+Similar-looking code isn't the same as shared responsibility. If the login-code service needs to change its timing, that shouldn't mean retesting every reminder.
 
 ## Compare the choices before committing
 
-Maya didn't want to ask the agent for three fully implemented systems and then spend the afternoon reviewing them. She already had the separate-service prototype. The cheapest useful experiment was to see if the existing worker could actually handle the new job.
+Maya already had the separate-service prototype. The cheapest useful experiment was to see whether the existing worker could handle the new job, rather than build three systems and review them all.
 
-She asked the agent to try the second option in a separate local checkout of the repository, so her first version remained available for comparison. She and Jon agreed to spend a short, bounded investigation on it. If the existing worker couldn't support the reminder's timing or failure requirements without a large redesign, they would reconsider the separate service.
+She asked the agent to try the second option in a separate local checkout. She and Jon allowed a short investigation before reconsidering the separate service if the worker couldn't meet the timing or failure requirements.
 
 First, they wrote down the behavior both versions needed to preserve. They used a fake clock and a fake email provider. No customers would receive any of the messages.
 
@@ -89,27 +85,35 @@ Looking at the old job's scheduled time alone would not be enough. The facts it 
 
 In the prototype, the existing worker could accept a new reminder type and use the handler's decision. The agent added the pickup rule and a message template. It also connected scheduling to the existing path that changed an order's collection deadline.
 
-Maya kept the same expectations for both alternatives. As in Chapter 3, she wanted the answers to come from the business rule rather than whichever implementation she happened to prefer.
+Maya kept the same independently worked expectations for both alternatives.
 
 A few successful eligibility checks were not enough to settle the choice. The team also checked that the existing worker could schedule a job after a deadline change, avoid handing off the same logical reminder twice under its supported retry conditions, and continue handling unpaid-order reminders when a pickup message failed.
 
-Actual email systems can lose replies, deliver messages late and handle failures in ways a local test doesn't simulate. The experiment couldn't establish every delivery guarantee. The team still needed its normal integration checks, capacity assessment and review before releasing the feature.
+A local experiment can't establish how a real email provider handles lost replies or delayed delivery. Before release they still needed integration checks, capacity assessment and review.
 
 In this fictional case, the existing worker supported those requirements without a significant change to its delivery machinery. The separate prototype could work too, but the team would have to deploy, monitor and maintain another worker.
 
-They chose the smaller addition. They kept the pickup and unpaid-order rules separate, left login messages alone, and didn't merge the new service.
+They chose the smaller addition, leaving the login messages alone. The agent had also offered to make a general-purpose reminder language, with conditions configurable for future kinds of messages. Maya declined. Another small handler was cheap enough to write when needed; a new language would give them another thing to understand and test. She wanted the scheduling and retry machinery to have one meaning, not every rule to share an implementation.
+
+## A boundary for the next change
+
+Priya read the test email. "Can we make the collection instructions clearer without changing all that?"
+
+Maya and Jon kept the eligibility rule and delivery in reviewed code. They made the wording a plain template: text with a few allowed placeholders, such as the collection location. The trusted renderer inserted values from the order and appended the actual deadline in a fixed field. It did not execute code in the template. A changed template could neither schedule a job nor look up another customer's order.
+
+The team gave the agent a template-only task. The integration gate refused changes outside the allowed file for that route, and the agent had no live sending credentials. Attempts to add an unsupported placeholder were rejected by the renderer. They still checked sample emails, including misleading wording and missing directions: a bounded mistake can still inconvenience people.
+
+This was more useful than asking the agent to promise not to touch the scheduler. The software and the working environment helped enforce the distinction. If a later request genuinely needed different timing, it would go through the broader review route.
 
 ## When should an agent question its assignment?
 
-The agent had noticed the overlap before Maya did, but only after writing the prototype. Looking through earlier reviews, Maya found two similar late discoveries. In each, a mechanism that could have been useful was buried in an unrelated-looking directory.
+The agent had found the overlap, but late. Looking at earlier reviews, Maya found two other useful mechanisms buried in unrelated-looking directories.
 
-They added a short map of existing mechanisms near the instructions agents read at startup. A reminder worker, a CSV writer and a few other useful pieces of the system now had links to their behavior checks and limitations. The instructions asked agents to look for relevant mechanisms and open changes before building new ones, not to consolidate everything that looked similar.
+They put a short map of existing mechanisms near the agent's startup instructions. The reminder worker, CSV writer and a few other pieces had links to their checks and limitations. Before adding a mechanism, agents would look for existing code and overlapping work.
 
-They tried two fresh sessions with the same model on the same isolated assignment: add a staff reminder about an outstanding return. With the old repository, the agent missed the existing worker. With the map, it found the worker early and checked whether the return reminder could fit. One comparison didn't settle the question, but it gave them a reason to try the map on real work and watch for misses or needless detours.
+Two fresh sessions with the same model tried an isolated assignment: add a staff reminder about an outstanding return. With the old repository the agent missed the worker; with the map it investigated the worker before writing code. One comparison justified trying the map, not assuming it would always help.
 
-Agents could investigate alternatives within agreed boundaries, but not quietly change the pickup policy or weaken safeguards. And a straightforward task didn't need to turn into an architecture investigation. Reconsidering a plan has a cost, too.
-
-Maya recorded why they'd chosen the existing worker and what the comparison couldn't establish. The map would need updating as the software changed. Instructions helped guide the agent; permissions and integration checks enforced the boundaries of its work.
+Maya recorded why they'd chosen the worker. The map would need updating, and if it sent agents on needless detours the team would revise it. Reconsidering a plan has a cost, too.
 
 The pickup reminder shipped after review. The new service did not. On the next related task, the agent would have a much better place to start.
 
