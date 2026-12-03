@@ -1,12 +1,12 @@
 # Chapter 6 — The bug that kept paying us back
 
-Priya had a list of orders whose payments the shop couldn't confirm. Some customers had been asked to wait while she checked whether the payment provider had actually charged them.
+Priya had a list of orders whose payments the shop couldn't confirm. Some customers were waiting while she checked whether they'd actually been charged.
 
-She showed Maya how she worked through the list. For each uncertain payment, she looked up the provider's records. If she found a confirmed charge for that payment, she knew something the shop didn't. If she couldn't get a reliable answer, she had more investigating to do.
+She showed Maya how she worked through the list: look up each payment in the provider's records, and investigate further if they didn't provide a reliable answer.
 
 Could the shop help her with that first step?
 
-Maya asked her agent to sketch a read-only check that support staff could use after an interruption to the checkout service. It would report which uncertain payments the provider confirmed, without retrying payments or changing orders.
+Maya asked her agent to sketch a read-only support check for use after checkout interruptions. It would report which uncertain payments the provider confirmed, without retrying payments or changing orders.
 
 The agent produced a plausible implementation. Before Maya even opened it, she thought of a bug she'd met during her first month.
 
@@ -16,13 +16,13 @@ The agent produced a plausible implementation. Before Maya even opened it, she t
 
 In Chapter 1, Maya had investigated two histories that looked identical to the shop: the first payment request never reached the provider, or the provider charged the customer but its reply never arrived. Either could produce a timeout.
 
-She and her colleagues had fixed the payment retry behavior. They had also kept the two histories with the tests, including the starting conditions, the instructions for reproducing the interruptions in their local simulator and the expected number of charges. Anyone reading the examples could see why the same error message didn't justify the same conclusion.
+The team had fixed the retry behavior and kept the two histories with the tests: starting conditions, instructions for reproducing the interruptions in their local simulator, and the expected number of charges.
 
 A few weeks later, a change to the checkout client had caused one of those tests to fail. The agent had accidentally generated a new payment identifier when retrying. The team corrected the change before release.
 
-Keeping the case had already been worthwhile. Nobody had needed to reconstruct the original incident to check that particular mistake.
+Nobody had needed to reconstruct the original incident to catch that mistake.
 
-Priya's problem was different. The first tests examined what happened when checkout tried a payment again. The proposed support tool wouldn't try a payment at all. It needed to help someone work out what had already happened, even after the original checkout process had gone away.
+Priya's problem was different. The first tests examined what happened when checkout retried a payment. The support tool needed to discover what had already happened, even after the original checkout process had gone away.
 
 The old tests said nothing about the behavior of a tool that didn't exist when they were written. But the two histories were precisely the starting situations Maya needed.
 
@@ -32,16 +32,14 @@ Maya ran the two saved examples again in the simulator. This time she stopped ea
 
 In the shop's current implementation, the payment identifier was stored before sending the request. The two experiments left the shop with a durable record of an uncertain payment. In one, the simulated provider had no charge. In the other, it had a confirmed charge.
 
-Maya asked the agent to adapt the setup. Instead of letting checkout continue, she wanted to discard the checkout process's in-memory state and start the support check against the stored payment record and the simulator's provider records. The team would need a way to simulate failures when looking up those records, too.
-
-Now they could rehearse the situation Priya had described. The old examples supplied the two different histories; the new setup let the team ask a different question about each of them.
+She asked the agent to adapt the setup: discard checkout's in-memory state, then start the support check against the stored payment and simulator records. Add a way to simulate a failed lookup, too. The old histories could now supply the starting conditions for a recovery rehearsal.
 
 Priya and Maya agreed on the meaning of the two possible results:
 
 - **Charge confirmed by provider:** the provider reports a confirmed charge matching this particular payment.
 - **Needs investigation:** the check cannot establish that such a charge exists. This includes a lookup that fails or doesn't yet return a confirmed charge.
 
-The second result didn't mean the customer hadn't paid. And neither result authorized the tool to issue a charge, refund money or alter the shop's records.
+The second result didn't mean the customer hadn't paid. Neither authorized a charge, refund or change to payment records. Here we assume the payment identifier is unique within the shop's provider account. The check reports the provider's claim about that payment; it isn't a full accounting reconciliation.
 
 Maya added another situation: a customer had made a different, legitimate payment for the same order. The team had learned in Chapter 1 that an order identifier alone wasn't enough to identify an intended payment.
 
@@ -61,23 +59,23 @@ Both histories could contain just one intended payment. Looking up by order rath
 
 </details>
 
-The team kept the expected answers separate from the agent's implementation. They also made the simulator record attempted writes, so a tool that secretly retried a charge couldn't pass by returning the right label. The check included the shop's local records as well as the provider's.
+The team kept the expected answers separate from the implementation. They made the test environment record attempted payment operations and writes to local payment and order records. A tool that secretly retried a charge couldn't pass just by returning the right label.
 
 The first version did, in fact, match charges by order. Maya could show exactly where it went wrong. She asked the agent to correct it and ran the same rehearsal against the revised version. She also tried a deliberately faulty version that interpreted an unavailable lookup as proof of no payment.
 
-This was a new verification capability: the team could prepare several kinds of interrupted checkout, restart the relevant process, and evaluate proposed support-check implementations against the same expectations. A future engineer could use it to reject a plausible but unsafe design before considering a release.
+The team could now prepare interrupted checkouts, restart the relevant process and compare proposed recovery checks against the same expectations. That was something they hadn't been able to do with the original tests.
 
-The local experiment couldn't establish that the production database really preserved the required state through a crash, that the provider's real lookup offered the same guarantees, or that the tool behaved safely under concurrent changes. Those needed separate evidence. The support tool would also require the usual access controls, privacy checks and review before real staff could use it.
+The rehearsal couldn't establish production crash durability, the provider's actual lookup guarantees, or safety during concurrent changes. Checking amounts and currencies, access controls, privacy and other production requirements would still need separate evidence and review.
 
 ## Did the earlier work really help?
 
 At the next review, Jon asked how much time the team had spent on the rehearsal.
 
-Maya could easily count the tests it contained. That wasn't what he was asking. They already had a simulator and knew more about payments than they had in her first week. Perhaps building the rehearsal would have been just as easy if they hadn't retained the old examples.
+They already had a simulator and understood payments better than in Maya's first week. Perhaps building the rehearsal would have been just as easy without the old examples.
 
-She opened the change history. The old cases had provided working instructions for producing two different states behind a timeout, along with reviewed expectations and the reasons for them. The new work had added the restart setup, lookup failures, a different-payment case and new observations. They hadn't needed to rediscover the original failure conditions.
+Maya opened the change history. The new work had added restart setup, lookup failures, a different-payment case and new observations. The old cases had supplied the two starting histories without another investigation into the original failure conditions.
 
-For the sake of illustration, imagine these were their notes about the extra work:
+For illustration, imagine these were the team's notes, updated after a subsequent simulator change:
 
 | Work | Team effort |
 |---|---:|
@@ -85,17 +83,17 @@ For the sake of illustration, imagine these were their notes about the extra wor
 | Adapting them and building, debugging and reviewing the new rehearsal | 3 hours |
 | Extra upkeep of the now-shared cases, observed at a subsequent simulator change | 30 minutes |
 
-The team estimated that building the same rehearsal without the retained cases, but with the simulator still available, would have taken four hours. They based that estimate on the setup and investigation they would have had to repeat. Nobody had actually attempted the alternative.
+They estimated four hours to build an equally good rehearsal without the retained cases but with the same simulator. Nobody had actually attempted that alternative.
 
-Three hours rather than an estimated four was encouraging. But the earlier investment and the additional upkeep belonged in the calculation. So did any support time and maintenance the alternative would have required. The team couldn't claim a net saving, much less say that its ability to build tools was improving at a predictable rate.
+Three hours rather than an estimated four was encouraging. Add the initial investment and extra upkeep, though, and the total comes to four hours and ten minutes. They hadn't counted any upkeep the alternative would require or the earlier returns from running the original tests. There was no established net saving.
 
-There was a more specific possibility worth examining. Retaining the examples had given them something to work with. Running the old check on another release had yielded a further return. And the cases and new restart setup now worked together to provide a different ability.
+Retaining the examples gave them something to draw on. Running the old test on another release yielded a recurring return. Combining the cases with the restart setup gave them a different ability.
 
 If the earlier investment really reduced the cost of developing that ability, or helped the team achieve a better result for comparable effort, after accounting for adaptation and upkeep, that would be an instance of *compounding*: a capability that helps develop the next one. A comparison at the same standard of quality would make the case stronger.
 
-The distinction matters because a useful test can save an hour every month for years without making any new capability easier to build. Spending those saved hours on another project is a good use of time, but it doesn't establish that the first test helped build the second capability.
+A test can save an hour every month without making any new capability easier to build. Spending those hours on another project is worthwhile, but it doesn't establish the stronger connection.
 
-Maya didn't need to settle that larger question to make a reasonable choice. She could see exactly which old work had contributed to the new rehearsal, and the price of keeping that connection. It gave the team a reason to pay attention to the next such opportunity, rather than start collecting examples indiscriminately.
+Maya knew which old work had contributed to the rehearsal and what keeping that connection cost. That gave the team a reason to look for the next opportunity, not to start collecting examples indiscriminately.
 
 ## Leave it useful for someone else
 
@@ -103,7 +101,7 @@ Before closing the task, Maya asked another engineer to run the rehearsal agains
 
 They moved a short explanation next to the examples. The engineer could now explain the result and try a variation on his own.
 
-They agreed to maintain the shared setup with the payment code, not start a general-purpose testing framework. When a provider contract or the simulator changed, the cases would need revisiting. As with the old export in Chapter 5, things the team kept had an ongoing cost.
+They agreed to maintain the setup with the payment code rather than create a general-purpose framework. If the provider contract or simulator changed, the cases would need revisiting. Chapter 5's lesson about the cost of keeping software applied to tests, too.
 
 Maya had once spent a morning working out what a timeout meant. Months later, someone who hadn't been there could use that work to investigate a different problem. That seemed worth a little care.
 
