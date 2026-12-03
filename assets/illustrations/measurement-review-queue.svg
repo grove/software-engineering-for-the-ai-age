@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460" role="img" aria-labelledby="title desc">
+  <title id="title">More arrivals, same review capacity</title>
+  <desc id="desc">A weekly review queue starts empty. Before, two new requests and two completed reviews per week left no backlog. After, five new requests arrive and two are reviewed each week. Three wait at the end of week one, six at the end of week two and nine at the end of week three. Six reviews are completed over the three weeks in both cases.</desc>
+  <style>
+    text {font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#26332f;text-anchor:middle}
+    .title {font-size:27px;font-weight:700}
+    .heading {font-size:20px;font-weight:650}
+    .label {font-size:20px;font-weight:650}
+    .small {font-size:18px;fill:#4b5c55}
+    .panel {fill:#fffdf9;stroke:#d5d9cf}
+    .incoming {fill:#f5f3ed;stroke:#89968d;stroke-width:1.5}
+    .done {fill:#e6eee9;stroke:#54806b;stroke-width:1.5}
+    .waiting {fill:#f6e7df;stroke:#ab674d;stroke-width:1.5}
+  </style>
+  <rect x="1" y="1" width="718" height="458" rx="16" fill="#f5f3ed" stroke="#d5d9cf" stroke-width="2"/>
+  <text x="360" y="39" class="title">More arrivals, same review capacity</text>
+  <text x="360" y="68" class="small">Before: two arrive, two are reviewed, none wait.</text>
+  <rect x="22" y="88" width="676" height="316" rx="10" class="panel"/>
+  <text x="80" y="123" class="heading">Week</text>
+  <text x="222" y="123" class="heading">New requests</text>
+  <text x="397" y="113" class="heading">Completed</text>
+  <text x="397" y="136" class="heading">reviews</text>
+  <text x="590" y="113" class="heading">Waiting at</text>
+  <text x="590" y="136" class="heading">week's end</text>
+  <path d="M40 148 H680 M40 231 H680 M40 312 H680" stroke="#d5d9cf" fill="none"/>
+  <text x="80" y="195" class="label">1</text>
+  <rect x="151" y="177" width="25" height="25" rx="4" class="incoming"/><rect x="181" y="177" width="25" height="25" rx="4" class="incoming"/><rect x="211" y="177" width="25" height="25" rx="4" class="incoming"/><rect x="241" y="177" width="25" height="25" rx="4" class="incoming"/><rect x="271" y="177" width="25" height="25" rx="4" class="incoming"/>
+  <rect x="369" y="177" width="25" height="25" rx="4" class="done"/><rect x="399" y="177" width="25" height="25" rx="4" class="done"/>
+  <rect x="504" y="177" width="21" height="25" rx="3" class="waiting"/><rect x="529" y="177" width="21" height="25" rx="3" class="waiting"/><rect x="554" y="177" width="21" height="25" rx="3" class="waiting"/>
+  <text x="663" y="196" class="label">3</text>
+  <text x="80" y="276" class="label">2</text>
+  <rect x="151" y="258" width="25" height="25" rx="4" class="incoming"/><rect x="181" y="258" width="25" height="25" rx="4" class="incoming"/><rect x="211" y="258" width="25" height="25" rx="4" class="incoming"/><rect x="241" y="258" width="25" height="25" rx="4" class="incoming"/><rect x="271" y="258" width="25" height="25" rx="4" class="incoming"/>
+  <rect x="369" y="258" width="25" height="25" rx="4" class="done"/><rect x="399" y="258" width="25" height="25" rx="4" class="done"/>
+  <rect x="504" y="247" width="21" height="20" rx="3" class="waiting"/><rect x="529" y="247" width="21" height="20" rx="3" class="waiting"/><rect x="554" y="247" width="21" height="20" rx="3" class="waiting"/>
+  <rect x="504" y="272" width="21" height="20" rx="3" class="waiting"/><rect x="529" y="272" width="21" height="20" rx="3" class="waiting"/><rect x="554" y="272" width="21" height="20" rx="3" class="waiting"/>
+  <text x="663" y="277" class="label">6</text>
+  <text x="80" y="357" class="label">3</text>
+  <rect x="151" y="339" width="25" height="25" rx="4" class="incoming"/><rect x="181" y="339" width="25" height="25" rx="4" class="incoming"/><rect x="211" y="339" width="25" height="25" rx="4" class="incoming"/><rect x="241" y="339" width="25" height="25" rx="4" class="incoming"/><rect x="271" y="339" width="25" height="25" rx="4" class="incoming"/>
+  <rect x="369" y="339" width="25" height="25" rx="4" class="done"/><rect x="399" y="339" width="25" height="25" rx="4" class="done"/>
+  <rect x="504" y="321" width="21" height="20" rx="3" class="waiting"/><rect x="529" y="321" width="21" height="20" rx="3" class="waiting"/><rect x="554" y="321" width="21" height="20" rx="3" class="waiting"/>
+  <rect x="504" y="346" width="21" height="20" rx="3" class="waiting"/><rect x="529" y="346" width="21" height="20" rx="3" class="waiting"/><rect x="554" y="346" width="21" height="20" rx="3" class="waiting"/>
+  <rect x="504" y="371" width="21" height="20" rx="3" class="waiting"/><rect x="529" y="371" width="21" height="20" rx="3" class="waiting"/><rect x="554" y="371" width="21" height="20" rx="3" class="waiting"/>
+  <text x="663" y="358" class="label">9</text>
+  <text x="360" y="435" class="heading">15 new requests · 6 completed · 9 waiting</text>
+</svg>
