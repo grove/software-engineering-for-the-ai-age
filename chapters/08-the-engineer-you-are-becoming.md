@@ -52,11 +52,11 @@ Maya recognized the danger, but didn't know enough about the inventory service's
 
 An agent could suggest a fix in seconds. Maya wanted to understand why it would work.
 
-Maya wrote a small experiment herself against a local database with synthetic records. Leo asked the agent to prepare a second program that could be stopped between operations. They predicted the results, compared them with the actual traces, checked the database documentation and discussed what they'd found with Jon.
+Maya wrote a small experiment herself against a local database with synthetic records. Leo asked the agent to prepare a second program that could be stopped between operations. They predicted the results and compared them with the traces. When neither of them could explain one result, they brought the database documentation and the experiment to Jon. They asked about a particular behavior, rather than asking him to review the whole change.
 
-A database *transaction* can group changes so that either all take effect or none do. That alone doesn't ensure two concurrent requests can't both decide to apply a return. The decision about which request may change the count needs protection too.
+A database *transaction* can group changes so that either all take effect or none do. But what if two transactions both read "not yet applied" before either commits? Grouping the updates doesn't by itself protect the decision about which request may change the count.
 
-In the simplified inventory model, they could make the transition from approved-but-not-applied to applied conditional on the current state, and increment the count only if that transition succeeded, in the same transaction.
+In their model they could attempt a conditional update: mark this approved return as applied only if it was still unapplied. Only a request that actually changed that record would add one to the count, in the same transaction. The database would need to prevent two concurrent requests from both succeeding at that conditional update.
 
 The reservation and stock count belonged to the inventory service and could be updated in the same transactional store. They weren't trying to make a physical handover, a refund and several separate services participate in one database transaction.
 
@@ -72,7 +72,7 @@ She asked an agent to trace recent changes with similar difficulties. One turned
 
 Maya remembered Priya's request: let customers cancel one item in a prepaid pickup order and keep the rest. The team had set it aside because checking what happened to the separate reservations and payment adjustments was too difficult. Now they had a reason to make those inventory situations easier to construct.
 
-They budgeted half a day for a small, readable test helper, not a general simulator. Leo would try it on a different task. They'd compare setup effort, help needed and the quality of the checks, including build and upkeep costs. They would revisit the helper in a month and revise or remove it if it wasn't helping.
+Maya proposed half a day for a small, readable test helper. Jon wanted to know what they would put aside to make time for it. The return feature still needed finishing; a cosmetic report change could wait, if its owner agreed. They made that choice explicit. Leo would try the helper on a different task, and they'd compare setup effort, help needed and the quality of the checks, including build and upkeep costs. In a month they'd revise or remove it if it wasn't helping.
 
 ## Find out what has been learned
 
@@ -92,7 +92,7 @@ After the return change was submitted for review, they reopened Priya's request.
 
 For a synthetic order of two $50 items with no discounts or other charges, product and finance agreed on the expected result: one reservation stays in place, the other can be released when the item is confirmed available, and the customer is owed a single $50 refund. They would need to settle more complicated pricing rules separately.
 
-Leo used the new helper to construct two reservations. Maya adapted the payment rehearsal to explore an interrupted refund, checking the provider's documented refund identity and retry conditions first. The agent helped connect the setups and compare candidate workflows. Their checks rejected releasing both reservations and repeating the refund in the interrupted history. A candidate that preserved the other reservation and used the same refund identity on retries under the simulated contract passed these cases. Finance could inspect its payment events against the reporting expectations they'd retained.
+Leo found the test helper through the repository map and constructed two reservations without Maya's help. They worked out what they would need to see after an interrupted refund before asking the agent to adapt the payment rehearsal. They checked the provider's documented refund identity and retry conditions. The agent helped connect the setups and compare candidate workflows. Their checks rejected releasing both reservations and repeating the refund in the interrupted history. A candidate that preserved the other reservation and used the same refund identity on retries under the simulated contract passed these cases. Finance could inspect its payment events against the reporting expectations they'd retained.
 
 None of that established production readiness. Separate inventory and payment systems couldn't be treated as one transaction. But last time they'd stalled before they could compare alternatives. Now product and operations could agree to investigate a narrow staff-assisted cancellation flow, with explicit recovery checks, before considering automation.
 
@@ -122,7 +122,7 @@ You have two days with the agent and a colleague, but limited time from the rece
 
 What would you do first? Explain what would make you continue, change course or stop. Then describe what you would want to be true of the workshop's software, team and service after the work, beyond simply having closed the ticket.
 
-Before reading on, make a decision about the proposed design and name at least one observation or experiment that might change your mind. You don't need a complete implementation.
+Try answering on paper or with a colleague before opening the suggested answer. Give yourself ten minutes. Choose what to do with the first half-day, say what you would not authorize yet, and name an observation that might change your mind. If you disagree with the example answer, explain why. You don't need a complete implementation.
 
 <details>
 <summary>One possible answer</summary>
