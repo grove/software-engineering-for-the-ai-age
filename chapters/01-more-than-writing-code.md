@@ -63,7 +63,7 @@ They agreed on a more useful statement:
 
 This kind of rule is called an *invariant*: a property you require to hold across the relevant situations. How you preserve it is an engineering decision, but you first need to know what the rule means.
 
-Maya changed the assignment. She asked the agent to trace payment identifiers and find where the provider's guarantees applied. It set up small experiments for the original code and the proposed fix, using the same two failure histories. She could reject both without spending the afternoon polishing either patch. The next possibility was to keep retries under conditions that made them safe.
+Maya changed the assignment. She asked the agent to trace payment identifiers and find where the provider's guarantees applied. The next possibility was to keep retries under conditions that made them safe.
 
 For example, some payment providers allow you to send a stable identifier with a payment request. Send the same identifier for another attempt at the same payment, under the provider's documented conditions, and it can recognize the repeated request instead of collecting the money again. Repeating an operation without repeating its intended effect is called *idempotency*.
 
@@ -86,9 +86,9 @@ Before asking for another implementation, Maya wrote down the expected results:
 | The provider charges once, but the reply is lost. | No extra charge for that payment; the shop can resolve the uncertain result. |
 | The customer makes a separate, legitimate payment. | It is not blocked by the earlier payment. |
 
-Her team could turn those expectations into checks. The lost-request case should fail with the agent's patch; the lost-reply case should fail with the original buggy behavior if the provider charges for each request. A good check should be able to tell a correct result from an incorrect one.
+The agent set up checks using the same two failure histories for the original code and the proposed fix. As Maya expected, the lost-request case failed with the agent's patch, and the lost-reply case failed with the original behavior when the simulator charged for each request. She could reject both without spending the afternoon polishing either patch.
 
-Maya kept the new cases with her pull request. They gave her reviewer something rather more useful than the words "all tests pass."
+Maya had more to show her reviewer than the words "all tests pass."
 
 In this story, the team eventually finds a suitable fix, verifies it with independent evidence and releases it using the shop's normal payment and operational safeguards. Priya continues to handle affected customers. The people monitoring the service watch for both repeated charges and legitimate payments failing.
 
