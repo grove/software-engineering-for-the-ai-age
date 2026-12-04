@@ -12,15 +12,13 @@ This time Maya thought they had somewhere to start.
 
 ## An old test has another good day
 
-In Chapter 1, Maya had investigated two failures that looked identical to the shop. Either the payment request never reached the provider, or the provider charged the customer but its reply never arrived. Both produced a timeout.
+In her first payment investigation, Maya had learned that a lost request and a lost reply looked identical to the shop. Both produced a timeout. The team kept the two histories: the starting conditions, how to reproduce them and the expected number of charges.
 
-The team had kept the two histories with the tests: starting conditions, instructions for reproducing the interruptions in their simulator, and the expected number of charges.
-
-A few weeks later, an agent-assisted change to the checkout client had accidentally generated a new payment identifier on a retry. One of those tests failed. The team corrected the change before release. Nobody had needed to reconstruct the original incident.
+Weeks later, a checkout change generated a new payment identifier on a retry. One of those tests failed, and the team corrected the mistake before release.
 
 Priya's problem was different. She didn't need to retry a payment; she needed to discover what had already happened, even after the original checkout process had gone away.
 
-Maya and Jon had previously been reluctant to investigate a support tool because establishing trustworthy test conditions would have taken so much work. Now Maya could point to two of them, ready to run.
+Establishing trustworthy test conditions for a support tool had looked expensive. Now Maya could point to two of them, ready to run.
 
 "Could we stop the simulator just before the retry?" she asked.
 
@@ -30,7 +28,7 @@ Maya ran the saved examples. The agent helped her separate the setup of each his
 
 The shop stored the payment identifier before sending the request. In both experiments, its stored record showed an uncertain payment. The simulator had a confirmed charge in only one of them.
 
-The agent adapted the setup to discard checkout's in-memory state and start a different process against the stored payment and provider records. Maya could now reproduce the situation Priya encountered, without a real customer's payment being involved.
+The agent adapted the setup to discard checkout's in-memory state and start a different process using the stored records. They could recreate Priya's situation without involving a real customer.
 
 Priya and Maya agreed on two possible results for the new read-only support check:
 
@@ -59,39 +57,41 @@ Both histories could contain just one intended payment. Looking up by order rath
 
 They made the test environment record attempted payment operations and writes to local payment and order records. A tool that silently retried a charge couldn't pass merely by returning the right label.
 
-Maya and the agent could now try alternative implementations against the same situations. An order-based lookup failed the fourth case. A version that treated an unavailable lookup as evidence of no payment failed the third. The correct candidate was required to meet all four expectations without attempting a write.
+They compared candidates. An order-based lookup failed the fourth case. A lookup failure interpreted as proof of no payment failed the third. A candidate had to meet all four expectations without attempting a write.
 
-What excited Maya was how little work it had taken to reach this point. The agent hadn't had to invent what a lost reply looked like. The team had already worked that out, and the examples could be combined with the new restart and lookup setup.
-
-They now had a way to rehearse and compare proposed recovery behavior, rather than just a way to catch one retry bug.
+The agent hadn't had to invent what a lost reply looked like. The team had already worked that out. Combined with the new setup, the old examples gave them a way to rehearse recovery, not just catch a retry bug.
 
 ## Something the shop couldn't do before
 
-The local rehearsal wasn't enough to release the tool. The team checked the actual provider's lookup contract, payment identity, amounts and currencies, and tested its integration in the approved environment. They also investigated the effects of concurrent changes and restarted processes. They chose a read-only interface, with credentials that didn't authorize payment operations, and restricted access to authorized support staff.
+Before release, the team checked the provider's documented lookup guarantees, then exercised payment identity, amounts and currencies, concurrent changes and restarts in an approved integration environment. The tool used credentials that permitted lookups but not payment operations; only authorized support staff could use it.
 
 After the usual review, Priya tried it with a small group of uncertain payments, checking its answers against her existing procedure.
 
 One customer's payment had succeeded but the checkout hadn't recorded the reply. Priya could see the provider's confirmed charge without switching between the two systems and searching for it. She followed the shop's existing reconciliation procedure and could tell the customer not to pay again. Another case was marked as needing investigation; she took that one through the manual route.
 
-The shop had made part of Priya's work easier. The team still needed to watch for mismatches, the time and support effort saved, and cases the tool couldn't handle. But an idea that had once been set aside had become useful enough to try safely.
+## The green dashboard
 
-And something else had changed. If the team wanted to investigate another way of recovering from checkout interruptions, it could start with the rehearsal they had just built.
+During a later checkout interruption, Priya called Maya. Nearly every lookup now said "Needs investigation." The support tool's dashboard was green: its requests were returning successfully. It didn't show whether any of those responses were useful.
+
+Maya joined Jon, who was on call. Using the approved incident access, they checked a sample of provider responses. The provider was refusing many reads because the request limit had been reached. The agent helped group the sanitized timings and response codes, but the team checked its explanation against the provider's limit and the service's actual behavior.
+
+Jon used a rehearsed switch to pause the tool's lookups. Priya returned to the authorized manual procedure; unresolved customers remained on the list for follow-up. Nobody treated a failed lookup as permission to charge again. After capacity recovered, operations verified a small set of lookups before gradually restoring the tool.
+
+"The page worked. The work didn't," Priya said.
+
+Afterward they added separate counts of successful matching lookups, successful lookups without a match, and unavailable lookups. They also tracked how long the oldest payment had remained unresolved. Those numbers answered questions the original dashboard couldn't. The agent extended the rehearsal to simulate a rejected read; the team inspected the emitted metrics and tried the pause procedure again. The metrics used only a few result categories, not card details or customer identifiers.
+
+The incident had taught them something their tests hadn't. The next operator would inherit a better way to see what was happening, as well as a tool for doing something about it.
 
 ## Was it worth keeping?
 
-Jon wanted to know what the old tests had actually contributed. Maya showed him the new setup beside the original cases. They had supplied two meaningful starting states and their rationale; the team still had to add restarts, lookup failures, new expectations and checks for unwanted writes.
+Jon asked whether keeping those first examples had been worth the trouble. Imagine the team's notes: 40 extra minutes to make the examples reusable, three hours to build the new rehearsal, and 30 minutes maintaining the shared setup. Four hours and ten minutes altogether. They guessed an equally good rehearsal from scratch would have taken four hours. That wasn't a measured saving, and the original test had also prevented a regression. They would need a fair comparison before drawing conclusions about costs.
 
-Suppose, in this story, they spent an extra 40 minutes making the original examples reusable, three hours adapting them and building the rehearsal, and another 30 minutes maintaining the shared setup at a later simulator change. That is four hours and ten minutes. They estimated that building an equally good rehearsal from scratch would have taken four hours, but hadn't tried it.
-
-Three hours rather than an estimated four was encouraging. It wasn't a measured hour saved, and the additional investment and upkeep might outweigh any saving on this particular job. The original regression check had also been useful in its own right.
-
-Keeping an example is one achievement. Getting repeated benefits from it is another. Here the examples also helped create a distinct new ability. If previous investments make the development of that ability cheaper or better, after accounting for adaptation and upkeep, that's what we mean by *compounding*. It is a stronger claim than simply combining things that work well together. You need a credible comparison, not just a collection of useful tests.
-
-Saving time and spending it on something else can be worthwhile too. It is different from having the means to do something you couldn't do before.
+The same test catching another bug is a repeated return. Here the old work also helped them build something different: a way to investigate recovery. If earlier work makes developing a new ability cheaper or better after accounting for adaptation and upkeep, we call that *compounding*. Combining useful pieces is a clue, not proof. Nor does spending the time saved by a test on another project establish that the test helped develop a new ability.
 
 Maya asked another engineer to run the rehearsal without her help. He found a deliberate fault, but couldn't explain why a timeout mustn't be treated as an unpaid payment. They moved the reason from the original pull request to the examples. He tried a changed scenario and explained the result.
 
-They kept the setup small, with the payment code. If the provider's contract changed, its expectations would need revisiting. There was no reason to build a general-purpose simulator for the whole shop.
+They kept the setup small, alongside the payment code. If the provider's contract changed, they'd revisit the expectations.
 
 Maya had begun the year knowing a little less about payments than she thought she did. Now the shop had an engineer who understood them better, software that contained some of that understanding, and a way of answering a customer's question that the team hadn't had before.
 
