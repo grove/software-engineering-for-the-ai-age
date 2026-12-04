@@ -87,6 +87,6 @@ A chapter is ready for review when:
 
 When possible, ask someone in the target audience to read it. Observe where they pause or need explanations. Ask them to explain the decision in their own words and apply the idea to a different problem. Ask whether they wanted to keep reading and what they would cut. Do not lead them toward the preferred answer.
 
-No reader tests have yet been conducted for this book. A good editorial review is not evidence that the teaching works. Revise the chapter when reader behavior suggests that it does not.
+No reader tests have yet been conducted for this book. Use the [reader review guide](reader-review.md) for a small initial round of feedback. A good editorial review is not evidence that the teaching works. Revise the chapter when reader behavior suggests that it does not.
 
 [Learning path](learning-path.md) · [Home](README.md)
