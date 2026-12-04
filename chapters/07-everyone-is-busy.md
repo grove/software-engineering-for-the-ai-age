@@ -39,7 +39,7 @@ The product manager favored earlier reminders. Priya was less convinced. "Some p
 
 They agreed to investigate the instructions too, without starting two overlapping trials.
 
-They wanted more orders collected on time, without more unwanted messages or a less reliable service. The analyst suggested a comparison. Randomly choose which customers get the 48-hour policy and which keep the 24-hour policy, before either reminder could be sent. Keep each customer in the same group. Random assignment gives them a fairer basis for comparing the two policies than letting the keenest customers choose. It doesn't guarantee the groups will be identical. The deadlines themselves would stay the same.
+They wanted more orders collected on time, without more unwanted messages or a less reliable service. The analyst suggested a comparison. Randomly choose which customers get the 48-hour policy and which keep the 24-hour policy, before either reminder could be sent. Include only orders with enough time remaining for either policy, and keep each customer's assignment stable. Random assignment gives them a fairer basis for comparing the two policies than letting the keenest customers choose. It doesn't guarantee the groups will be identical. The deadlines themselves would stay the same.
 
 Suppose one group contains ten eligible orders. Two reminder handoffs fail. Six of the other eight orders are collected on time, and neither of the two is. Six out of eight (75%) looks better than six out of ten (60%). But the original group of ten is the one that matters, including the failed handoffs. The analyst would account for repeat orders from the same customer and agree on how to handle cancellations, deadline changes and how much evidence was needed to make a decision.
 
