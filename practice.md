@@ -2,7 +2,7 @@
 
 You can read the book without doing this session. If you don't have a work project or a mentor, use this small fictional example to practice the kinds of decisions Maya makes. Allow roughly 20–30 minutes, or stop after the first part. You can work on paper, run the Python snippets with Python 3, or use a familiar programming language. An AI agent is optional.
 
-Nothing here connects to a real shop. All examples operate on invented data in memory.
+You can try part 1 after Chapter 2, part 2 after Chapter 3, and return to part 3 after Chapter 6. Nothing here connects to a real shop. All examples operate on invented data in memory.
 
 ## 1. Make your own prediction
 
@@ -39,7 +39,7 @@ Before you run it or ask an agent, write down two answers:
 - What should the net adjustment for each product be, according to the rule?
 - What does this particular program actually return? Trace the first three rows if you are unsure.
 
-If the results differ, explain why. Try changing one condition, such as giving the second lamp adjustment a different product name, and predict what will happen before running the program again.
+If the results differ, explain why. Try changing one condition, such as giving event `b` a different product name, and predict what will happen before running the program again. Restore the original rows before continuing.
 
 <details>
 <summary>Compare your prediction</summary>
