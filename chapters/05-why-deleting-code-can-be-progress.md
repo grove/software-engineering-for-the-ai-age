@@ -1,6 +1,6 @@
 # Chapter 5 — Why deleting code can be progress
 
-The staff order report needed a collection deadline. Maya's agent had added it there and to something called the legacy order export.
+The staff order report needed to include the collection deadline. Maya's agent had added the field there and to something called the legacy order export.
 
 "Why are we changing that?" she asked Jon.
 
@@ -46,7 +46,7 @@ Jon suggested that finance might be able to use the new staff report as well. Ma
 
 A customer had paid in May and received a refund in June. The staff report showed the order's current state: refunded. That was useful to staff, but it didn't say which month's payment activity should include the original charge.
 
-Priya showed Maya a separate query used by the shop's payment-support screen. It returned individual confirmed payment and refund events, with their dates. Finance needed that history, not a more attractively formatted list of current orders.
+Priya showed Maya a query behind the shop's existing payment-support screen. It returned individual confirmed payment and refund events already recorded by the shop, with their dates. It couldn't resolve the uncertain payments Priya still had to look up with the provider. But finance needed that recorded history, not a more attractively formatted list of current orders.
 
 Finance confirmed the import contract: report each confirmed charge or refund once, in the month it occurred (using UTC), including refunds of earlier orders. Refunds had negative amounts. The columns included a unique payment-event identifier.
 
@@ -96,9 +96,7 @@ The next month, finance confirmed the import and reconciliation. With the report
 
 A month later, another change to order details came along. This time the team only had one staff report to update. When finance asked about adding an event identifier to another report, the agent found the reviewed examples of payment activity instead of starting from the old export's assumptions.
 
-The shop now had a simpler reporting system and better evidence of what its reports meant. Deleting the old export without preserving that evidence would have lost something valuable. Keeping all the old code would have obscured it.
-
-A system that has been in use for years ought to know things a new one doesn't: which obligations matter, what has gone wrong and how to check its behavior. That experience can make it easier to change, provided the team keeps what it has learned rather than everything it has written.
+The shop now had a simpler reporting system and better evidence of what its reports meant. A system that has been in use for years ought to know things a new one doesn't: which obligations matter, what has gone wrong and how to check its behavior. That experience can make it easier to change, provided the team keeps what it has learned rather than everything it has written.
 
 ## Try a different situation
 

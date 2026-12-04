@@ -48,15 +48,13 @@ Maya sketched three possibilities:
 
 Jon pointed to the login codes sent to customers. They looked like emails, too, but they needed to arrive quickly. A backlog of routine reminders mustn't delay someone trying to sign in.
 
-The shop had deliberately kept login messages on a separate delivery path. Similar-looking code wasn't enough reason to combine the work.
-
-Similar-looking code isn't the same as shared responsibility. If the login-code service needs to change its timing, that shouldn't mean retesting every reminder.
+The shop had deliberately kept login messages on a separate delivery path. If the login-code service needed different timing, that shouldn't require retesting every reminder. Similar-looking code isn't the same as shared responsibility.
 
 ## Compare the choices before committing
 
 Maya already had the separate-service prototype. The cheapest useful experiment was to see whether the existing worker could handle the new job, rather than build three systems and review them all.
 
-She asked the agent to try the second option in a separate local checkout. She and Jon allowed a short investigation before reconsidering the separate service if the worker couldn't meet the timing or failure requirements.
+Jon wasn't sure the existing worker could schedule orders whose deadlines changed. They agreed to give the experiment an hour. Maya asked the agent to try the second option in a separate local checkout. If the worker couldn't meet the timing or failure requirements within that budget, they would reconsider the separate service.
 
 First, they wrote down the behavior both versions needed to preserve. They used a fake clock and a fake email provider. No customers would receive any of the messages.
 
@@ -101,7 +99,7 @@ Priya read the test email. "Can we make the collection instructions clearer with
 
 Maya and Jon kept the eligibility rule and delivery in reviewed code. They made the wording a plain template: text with a few allowed placeholders, such as the collection location. The existing renderer inserted escaped text values from the order and appended the actual deadline in a fixed field. It did not execute code in the template. A changed template could neither schedule a job nor look up another customer's order.
 
-The team gave the agent a template-only task. The integration gate refused changes outside the allowed file for that route, and the agent had no live sending credentials. An integration check rejected unsupported placeholders before release. They still checked sample emails, including misleading wording and missing directions: a bounded mistake can still inconvenience people.
+The team gave the agent a template-only task. An independently controlled check blocked the change from merging if it touched files outside the allowed template, and the agent had no live sending credentials. Another check rejected unsupported placeholders. They still read sample emails: the agent might use the correct deadline field and contradict it in the wording. A bounded mistake can still inconvenience people.
 
 This was more useful than asking the agent to promise not to touch the scheduler. The software and the working environment helped enforce the distinction. If a later request genuinely needed different timing, it would go through the broader review route.
 
@@ -115,7 +113,7 @@ Two fresh sessions with the same model tried an isolated assignment: add a staff
 
 Maya recorded why they'd chosen the worker. The map would need updating, and if it sent agents on needless detours the team would revise it. Reconsidering a plan has a cost, too.
 
-The pickup reminder shipped after review. The new service did not. On the next related task, the agent would have a much better place to start.
+The pickup reminder shipped after review. The new service did not. Maya had two things to show for the work: a reminder and an easier way to approach the next reminder task.
 
 ## Try a different situation
 

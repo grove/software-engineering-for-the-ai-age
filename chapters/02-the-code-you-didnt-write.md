@@ -12,7 +12,7 @@ During a review, Jon asked what would happen if two copies of the shop served th
 
 "They'd use the same cached stock count," Maya said.
 
-It was only after she'd said it that she realized she didn't know whether that was true.
+It was only after she'd said it that she realized she didn't know whether that was true. Jon didn't supply the answer. He asked her to show him where the two servers would find that shared count.
 
 *The shop, its code and its people are fictional. The examples use deliberately simplified software and a controlled clock.*
 
@@ -71,11 +71,11 @@ The two servers can disagree while both follow the same implementation correctly
 
 </details>
 
-Maya's first prediction, back in the review, had been that both servers would show one grinder until the minute was up. She had been picturing one shared box of cached values. Now she could run the experiment to check her revised explanation.
+Maya had been picturing one shared box of cached values. She now predicted a disagreement and ran the experiment to see whether her revised explanation held up.
 
 She added a temporary log showing the server's name, whether the value came from its cache, and the expiration time. The output matched the behavior she'd traced. She then changed the purchase to happen just before the first stock read and worked through the experiment again.
 
-This time, her prediction matched the result. With the setup in place, the agent could prepare another variation in moments. Maya chose to restart server A before the next request. She predicted a fresh read, then checked it. In one sitting she'd explored a stale value, an expiry boundary and the loss of in-memory state. She didn't have to wait for three separate bugs to teach her those things.
+This time her prediction matched the result. She returned to the original scenario and asked the agent to restart server A between the purchase and the requests at second 20. With its cache gone, she predicted it would fetch zero, even though its old entry hadn't reached its expiry time. It did. In one sitting she'd explored a stale value, an expiry boundary and the loss of in-memory state. She didn't have to wait for three separate bugs to teach her those things.
 
 She removed the extra debugging code afterward; there was no need to turn every learning experiment into production logging.
 
@@ -101,7 +101,7 @@ If you can't explain why the stock display can disagree between servers, how wil
 
 ## Use the time you saved
 
-Maya could have opened another ticket as soon as the cache was implemented. Instead, she spent part of the time on a kind of practice that would previously have been awkward to arrange. The agent could prepare experiments faster than she could make sense of them. That was a useful division of work: she did the predicting, traced the unexpected result and corrected her explanation.
+Maya worried about how long the review was taking. Jon pointed out that she'd been about to approve code whose behavior she couldn't predict. They agreed that the small experiment belonged in the work, not in her evening. The agent could prepare variations faster than she could make sense of them. That was a useful division of work: she did the predicting, followed the surprising result and corrected her explanation.
 
 You can use an agent this way even when you aren't trying to change production code. For instance, ask it to prepare an example in which a cache entry expires, or to introduce one specific failure in a local simulator. Predict the result first. Inspect the experiment so you know what it actually does. If its answer and your prediction disagree, investigate rather than asking the agent to pick a winner.
 
@@ -146,7 +146,7 @@ One possible next prediction is what happens when the customer adds a large item
 
 Take a small piece of code you recently delegated. Before opening the agent's explanation, write down what you think it will do under one ordinary condition and one changed condition. Follow the relevant code, or run a safe local experiment, to find out. Explain what you learned to a teammate without reading the summary back to them.
 
-If you discover a gap, spend a little time on it. You can ask the agent for help setting up the investigation without asking it to do all the thinking for you.
+If you discover a gap, choose one small variation that would test your understanding. You can ask the agent to help set up the experiment without asking it to do all the thinking for you. If you don't have a suitable work project, the optional [practice session](../practice.md) gives you a small program you can investigate safely.
 
 [Previous chapter](01-more-than-writing-code.md) · [Learning path](../learning-path.md) · [Home](../README.md)
 

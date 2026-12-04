@@ -25,6 +25,7 @@ This illustrated book is for early-career engineers and anyone learning to work 
 - **[Chapter 7 — Everyone is busy. Why is nothing moving?](chapters/07-everyone-is-busy.md)**: Faster implementation leaves a growing review queue and several pickup improvements competing for the same evidence.
 - **[Chapter 8 — The engineer you are becoming](chapters/08-the-engineer-you-are-becoming.md)**: A new inventory problem brings earlier discoveries together and opens up a possibility the shop had set aside.
 - **[The learning path](learning-path.md)**: See how the chapters build on each other.
+- **[Optional practice session](practice.md)**: Work through a small program and use what you learn on a different question. No real system or AI subscription needed.
 
 All eight chapters are available. The book is ready for reader feedback; its teaching approach has not yet been evaluated with early-career engineers.
 
@@ -36,7 +37,7 @@ The chapters follow a fictional junior engineer, Maya, working on a small online
 
 ## Help improve the guide
 
-If a chapter is confusing, tell us where you got stuck, what you expected to happen, and what example would have helped. If you're mentoring someone, ask them to explain or apply an idea without repeating the chapter's wording. Feedback from early-career engineers should shape future revisions.
+If a chapter is confusing, tell us where you got stuck, what you expected to happen, and what example would have helped. If you're mentoring someone, ask them to explain or apply an idea without repeating the chapter's wording. Feedback from early-career engineers should shape future revisions. The [reader review guide](reader-review.md) offers a short way to observe how readers approach unfamiliar problems before and after reading.
 
 Writing or reviewing a contribution? Read the [editorial guide](EDITORIAL.md) and [contributor source map](SOURCE-MAP.md).
 

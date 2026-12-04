@@ -75,7 +75,7 @@ During a later checkout interruption, Priya called Maya. Nearly every lookup now
 
 Maya joined Jon, who was on call. Using the approved incident access, they checked a sample of provider responses. The provider was refusing many reads because the request limit had been reached. The agent helped group the sanitized timings and response codes, but the team checked its explanation against the provider's limit and the service's actual behavior.
 
-Jon used a rehearsed switch to pause the tool's lookups. Priya returned to the authorized manual procedure; unresolved customers remained on the list for follow-up. Nobody treated a failed lookup as permission to charge again. After capacity recovered, operations verified a small set of lookups before gradually restoring the tool.
+Jon used a rehearsed switch to pause the tool's lookups. Priya and the support team prioritized the unresolved cases, using the manual procedure when the provider made records available. The rest remained on the list for follow-up. Nobody treated a failed lookup as permission to charge again. After provider capacity recovered, operations verified a few lookups and gradually restored the tool within the allowed request rate.
 
 "The page worked. The work didn't," Priya said.
 
@@ -85,9 +85,11 @@ The incident had taught them something their tests hadn't. The next operator wou
 
 ## Was it worth keeping?
 
-Jon asked whether keeping those first examples had been worth the trouble. Imagine the team's notes: 40 extra minutes to make the examples reusable, three hours to build the new rehearsal, and 30 minutes maintaining the shared setup. Four hours and ten minutes altogether. They guessed an equally good rehearsal from scratch would have taken four hours. That wasn't a measured saving, and the original test had also prevented a regression. They would need a fair comparison before drawing conclusions about costs.
+"How much did those old examples actually save us?" Jon asked.
 
-The same test catching another bug is a repeated return. Here the old work also helped them build something different: a way to investigate recovery. If earlier work makes developing a new ability cheaper or better after accounting for adaptation and upkeep, we call that *compounding*. Combining useful pieces is a clue, not proof. Nor does spending the time saved by a test on another project establish that the test helped develop a new ability.
+Imagine the team's notes: 40 extra minutes to make the examples reusable, three hours to build the new rehearsal and 30 minutes of extra upkeep. Four hours and ten minutes altogether. They estimated that an equally good rehearsal built without the saved examples would have taken four hours. Maybe keeping the cases had helped; perhaps their extra cost was still greater than the time they had saved. The cases had also caught a regression. They needed a fair comparison before claiming a saving.
+
+Catching another retry bug was a repeated benefit of the original test. Making it easier to build a way to investigate recovery would be something different. If earlier work makes developing a new ability cheaper or better, after accounting for adaptation and upkeep, we call that *compounding*. Combining useful pieces is a clue, not proof. Even if a test saves an hour and the team spends that hour elsewhere, it needn't have made the new work itself easier.
 
 Maya asked another engineer to run the rehearsal without her help. He found a deliberate fault, but couldn't explain why a timeout mustn't be treated as an unpaid payment. They moved the reason from the original pull request to the examples. He tried a changed scenario and explained the result.
 
