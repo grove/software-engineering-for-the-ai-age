@@ -14,7 +14,7 @@ Maya closed the list of pull requests. It was an answer to a different question.
 
 ## Work waiting for more work
 
-Several changes were waiting for the shop's part-time analyst, who was also helping finance with its monthly report. Maya asked the agent to trace a few tickets from request to decision. They checked the results together. Some changes had spent longer waiting for a useful answer than they'd taken to build.
+Several changes were waiting for the shop's part-time analyst, who was also helping finance with its monthly report. Maya asked the agent to trace a few tickets from request to decision. She and the analyst checked the results together. Some changes had spent longer waiting for a useful answer than they'd taken to build.
 
 Suppose the engineers used to bring the analyst two comparable measurement questions a week, and she could answer two. Now, with the agents' help, they bring five. She can still answer only two.
 
@@ -39,7 +39,7 @@ The product manager favored earlier reminders. Priya was less convinced. "Some p
 
 They agreed to investigate the instructions too, without starting two overlapping trials.
 
-They wanted more orders collected on time, without more unwanted messages or a less reliable service. The analyst suggested a comparison. Randomly choose which customers get the 48-hour policy and which keep the 24-hour policy. Keep each customer in the same group, with enough time for either reminder, and don't change the collection deadlines.
+They wanted more orders collected on time, without more unwanted messages or a less reliable service. The analyst suggested a comparison. Randomly choose which customers get the 48-hour policy and which keep the 24-hour policy, before either reminder could be sent. Keep each customer in the same group. Random assignment gives them a fairer basis for comparing the two policies than letting the keenest customers choose. It doesn't guarantee the groups will be identical. The deadlines themselves would stay the same.
 
 Suppose one group contains ten eligible orders. Two reminder handoffs fail. Six of the other eight orders are collected on time, and neither of the two is. Six out of eight (75%) looks better than six out of ten (60%). But the original group of ten is the one that matters, including the failed handoffs. The analyst would account for repeat orders from the same customer and agree on how to handle cancellations, deadline changes and how much evidence was needed to make a decision.
 
@@ -83,7 +83,7 @@ They would check which requests still needed help, how long decisions took, and 
 
 The reminder trial finished without a clear answer. The observed difference in collections was too uncertain to settle whether earlier reminders were worthwhile. The product manager kept the usual timing and recorded the reason. The team didn't have to finish the deadline-extension feature merely because it had started.
 
-They tried the clearer instructions next, using the template route they'd set up in Chapter 4. The analyst confirmed the trial fit the report's supported design. When the last orders had reached their deadlines, the product manager could retrieve the result herself. In this fictional trial, more eligible orders were collected on time. The evidence met their agreed decision criteria without an observed breach of the safety or service limits. They kept the wording.
+They tried the clearer instructions next. The agent could change just the template, using the route they'd set up earlier. The analyst confirmed that the trial fit the report's supported design. When the last orders had reached their deadlines, the product manager could retrieve the result herself. In this fictional trial, the proportion of eligible orders collected on time was higher in the clearer-instructions group. The evidence met their agreed criteria without an observed breach of the safety or service limits. They kept the wording.
 
 One afternoon Maya saw a customer follow the new instructions straight to the counter. No detour to the service desk. It was the sort of small improvement that never appeared in a count of merged pull requests.
 
