@@ -72,7 +72,7 @@ She asked an agent to trace recent changes with similar difficulties. One turned
 
 Maya remembered Priya's request: let customers cancel one item in a prepaid pickup order and keep the rest. The team had set it aside because checking what happened to the separate reservations and payment adjustments was too difficult. Now they had a reason to make those inventory situations easier to construct.
 
-Maya proposed half a day for a small, readable test helper. Jon wanted to know what they would put aside to make time for it. The return feature still needed finishing; a cosmetic report change could wait, if its owner agreed. They made that choice explicit. Leo would try the helper on a different task, and they'd compare setup effort, help needed and the quality of the checks, including build and upkeep costs. In a month they'd revise or remove it if it wasn't helping.
+Maya proposed half a day for a small, readable test helper. Jon wanted to know what they would put aside to make time for it. The return feature still needed finishing; a cosmetic report change could wait, if its owner agreed. The report owner agreed to wait. Leo would try the helper on a different task, and they'd compare setup effort, help needed and the quality of the checks, including build and upkeep costs. They'd add the helper to the repository map, then revisit it in a month and revise or remove it if it wasn't helping.
 
 ## Find out what has been learned
 
@@ -153,4 +153,4 @@ If you can't see a connection yet, that's fine. Keep a useful result when there 
 
 [Previous chapter](07-everyone-is-busy.md) · [Learning path](../learning-path.md) · [Home](../README.md)
 
-[Sources and further reading](../sources-and-further-reading.md)
+[Optional practice session](../practice.md) · [Sources and further reading](../sources-and-further-reading.md)
