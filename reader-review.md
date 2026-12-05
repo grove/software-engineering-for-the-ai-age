@@ -68,6 +68,10 @@ After the second situation, ask the reader about the book without revealing the 
 
 If possible, follow up a week or two later with another unfamiliar example or ask for a nonconfidential account of a choice they made differently. A reader who says the book was enjoyable may still struggle to use its ideas. A reader who finds one chapter difficult may benefit greatly from it. Look at both the experience and the reasoning.
 
+For an optional mentor follow-up, give the learner a small, unfamiliar engineering task and an earlier prototype with a changed requirement, using synthetic or nonconfidential material. Ask what they would trust, what they would check and what should survive a session change. Let them reason before providing hints, then compare the help they need on a different case. Can they explain an invariant, find the current authority, and identify an observation that could reject the implementation? Keep this separate from the paired book-review situations above so their interpretation does not change. A good agent output is not evidence that the learner understands it; an explanation in a safe exercise is not authorization to operate a live system.
+
+The [engineering research protocol](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/research/README.md) considers a related but distinct question: whether a fresh agent can recover and use a project's engineering practices. The [apprenticeship essay](https://grove.github.io/engineering-that-compounds/essays/how-engineers-become-engineers.html) explains why human reasoning needs its own opportunities to develop. Use these as ideas for practice, not additional scoring criteria or a workplace performance evaluation.
+
 ## Make the feedback useful
 
 For each proposed revision, record the specific reading difficulty or missed opportunity, the passage or exercise involved, and what change you predict will help. Try the revised material with a new reader when feasible. Keep notes anonymous and aggregate where possible. Never publish participants' responses without their permission.

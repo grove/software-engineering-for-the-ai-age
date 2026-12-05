@@ -125,6 +125,8 @@ There is one complication: a customer history may take several minutes to genera
 
 Would you use the existing worker, create a separate one, or share only part of the implementation? What would you need to know before making that choice?
 
+Now suppose that, while you are working on the prototype, the person responsible for privacy decides that completed customer exports must expire sooner than the original plan allowed. Tomorrow you have a new agent session and the old prototype and tests are still green. What would you want the new session to know, and what would you need to verify yourself before accepting its work?
+
 <details>
 <summary>One possible answer</summary>
 
@@ -134,7 +136,9 @@ A separate queue or worker may be justified if the jobs have very different reso
 
 Try a small isolated experiment with a long-running export, a short staff report and an unauthorized request, using synthetic data. Establish the expected response times and access rules with the responsible people before comparing the alternatives. A working prototype that can expose customer histories to the wrong person isn't an acceptable choice.
 
-The best answer depends on the requirements and evidence, not on how similar the code looks.
+For the changed retention requirement, find the current decision and the person who owns it. Record what the earlier prototype established, which tests still apply, and which need revising independently against the new requirement. The work record should point a fresh session to the current decision, the actual code under review and what remains to be established. Ask the agent to explain what changed and inspect the resulting checks, rather than accepting a summary from its previous conversation. If another engineer is still working on the affected change, coordinate before editing the same work. Do not grant live data access or release authority merely to resume the task.
+
+The best answer depends on the requirements and evidence, not on how similar the code looks. A useful engineering record helps the next person understand why a result was accepted and when it no longer applies.
 
 </details>
 
