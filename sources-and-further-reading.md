@@ -16,6 +16,7 @@ The book draws on seven related publications. They are independent explorations 
 | How cheaper implementation changes design choices | [Software design after implementation scarcity](https://github.com/grove/software-that-improves-with-age/blob/main/essays/software-design-after-implementation-scarcity.md) |
 | How to turn operating experience into better evidence and recovery | [Operating software you didn't write](https://github.com/grove/software-that-improves-with-age/blob/main/essays/operating-software-you-didnt-write.md); [Incident to instrument](https://github.com/grove/patterns-of-compounding-engineering/blob/main/patterns/incident-to-instrument.md) |
 | How agents can reconsider a technical plan | [How Self-Steering Software Engineering Works](https://github.com/grove/self-steering-software-engineering/blob/main/how-it-works.md) |
+| How to agree on an agent's work, recover it when a session changes, and verify the result | [Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/adoption/README.md) |
 | Which useful practices to try on a real task | [Patterns of compounding engineering](https://grove.github.io/patterns-of-compounding-engineering/) |
 | How earlier work can help a team develop new abilities | [How organizations become more capable](https://grove.github.io/compounding-engineering/foundations.html) |
 | How discovery, delivery and observation connect to product decisions | [How Adaptive Value Creation Works](https://github.com/grove/adaptive-value-creation/blob/main/how-it-works.md) |
@@ -27,6 +28,7 @@ The book draws on seven related publications. They are independent explorations 
 
 - [Reimagining software engineering](https://github.com/grove/reimagining-software-engineering) questions what work should exist if making, comparing and verifying changes becomes less expensive.
 - [Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) explores how engineering systems can reconsider technical plans and improve judgment within clear boundaries.
+- [Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering) proposes project-native practices for accountable agentic delivery, independent evidence, recovery and adaptation. Its methods do not establish that human engineering understanding has improved.
 - [Software that improves with age](https://github.com/grove/software-that-improves-with-age) examines understanding, verification, operation, simplicity and replaceability over a software system's lifetime.
 - [Engineering that compounds](https://github.com/grove/engineering-that-compounds) considers how people and teams develop abilities that can help with future work.
 - [Patterns of compounding engineering](https://github.com/grove/patterns-of-compounding-engineering) provides concrete practices and teaching examples, including ways to preserve reproducible failures and compare behavior.
